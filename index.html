@@ -19,7 +19,7 @@
     display: flex; justify-content: center; align-items: flex-start; padding: 16px;
   }
   .app {
-    width: 100%; max-width: 820px; background: var(--card);
+    width: 100%; max-width: 840px; background: var(--card);
     border: 1px solid var(--border); border-radius: 18px; padding: 24px;
   }
   .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -62,7 +62,8 @@
 <div class="app">
   <div class="tabs">
     <button class="tab active" id="tab-mega" onclick="switchPack('mega')">Мега-квиз (база)</button>
-    <button class="tab" id="tab-practice" onclick="switchPack('practice')">Практика (45 вопросов)</button>
+    <button class="tab" id="tab-practice" onclick="switchPack('practice')">Практика (45)</button>
+    <button class="tab" id="tab-midterm" onclick="switchPack('midterm')">Midterm (от препод)</button>
   </div>
 
   <div id="menu">
@@ -127,7 +128,7 @@ const PACKS = {
   },
   practice: {
     title: "ICT Practice Quest (Lectures 1–15)",
-    sub: "Все 45 вопросов из ICT_Student_Practice.docx с проверкой по ключу.",
+    sub: "45 вопросов из ICT_Student_Practice.docx с проверкой по ключу.",
     items: [
       { cat:"Lec 1 · Basic", q:"Q1. What does the abbreviation ICT stand for?", opts:["International Computer and Television","Internal Calculation and Typing","Integrated Control and Testing","Internet and Cellular Transmission","Information and Communication Technologies"], ans:4 },
       { cat:"Lec 1 · Intermediate", q:"Q2. How does ICT support the UN Sustainable Development Goals?", opts:["It improves access to quality education and green energy","It limits medical help to only rich cities","It stops developing countries from using computers","It replaces clean air with factory smoke","It increases plastic waste in oceans and rivers"], ans:0 },
@@ -165,136 +166,4 @@ const PACKS = {
       { cat:"Lec 12 · Basic", q:"Q34. What does IoT stand for?", opts:["Internal Office Technology","Internet of Things","International Online Television","Input Output Terminal","Integrated Optical Transmission"], ans:1 },
       { cat:"Lec 12 · Intermediate", q:"Q35. What are the classic '3 Vs' that define Big Data?", opts:["Voltage, Vacuum, and Vector","Volume, Velocity, and Variety","Virus, Validation, and Version","Video, Voice, and Virtual","Visual, Verbal, and Variable"], ans:1 },
       { cat:"Lec 12 · Lab", q:"Q36. Which branch of AI understands human text in chatbots?", opts:["Disk Partition Management","Computer Hardware Assembly","Natural Language Processing (NLP)","Optical Fiber Splicing","Network Cable Crimping"], ans:2 },
-      { cat:"Lec 13 · Basic", q:"Q37. What is Electronic Business (e-business)?", opts:["Conducting business processes and trade using the Internet","Delivering newspapers by bicycle every morning","Writing business letters with a fountain pen","Repairing broken televisions in a workshop","Selling electric lamps and batteries in a market"], ans:0 },
-      { cat:"Lec 13 · Intermediate", q:"Q38. Main benefit of eGov.kz for citizens?", opts:["Free laptops are delivered to every house daily","Getting certificates and paying taxes online without queues","Citizens no longer need to follow any laws","Citizens can change traffic rules by themselves","Paper passports become completely unnecessary abroad"], ans:1 },
-      { cat:"Lec 13 · Lab", q:"Q39. Platonus for lectures and quizzes is a(n):", opts:["CAD engineering tool","LMS (Learning Management System)","DNS domain registrar","ERP warehouse tracker","BIOS setup utility"], ans:1 },
-      { cat:"Lec 14 · Basic", q:"Q40. What is specialized professional software?", opts:["Basic games installed on every new computer","Simple calculators used in elementary schools","Tools for cleaning dust from keyboards","Programs that only change desktop wallpapers","Software built for specific fields like medicine, engineering, or law"], ans:4 },
-      { cat:"Lec 14 · Intermediate", q:"Q41. How do Electronic Health Records (EHR) improve medicine?", opts:["Patients no longer need doctors or hospitals","Hospitals stop using electricity and computers","Doctors can instantly access a patient's full medical history","EHR deletes patient records after every visit","EHR machines automatically perform heart surgery"], ans:2 },
-      { cat:"Lec 14 · Lab", q:"Q42. Best Google query for PDF articles on AI in medicine?", opts:["\"artificial intelligence in medicine\" filetype:pdf","http://www.google.com/medicine/ai/pdf","ai medicine please give me pdf files now","SELECT * FROM articles WHERE topic = AI","medicine + doctor + hospital + computer"], ans:0 },
-      { cat:"Lec 15 · Basic", q:"Q43. What is an IT startup?", opts:["A list of programs that open when Windows starts","The power button on the front of a desktop PC","A young, innovative tech company aiming for fast growth","A large 100-year-old state railway company","A cable used to jump-start a car battery"], ans:2 },
-      { cat:"Lec 15 · Intermediate", q:"Q44. How does open-source software help startups?", opts:["It bans universities from teaching programming","It forces all companies to use only one operating system","Startups can build products quickly without huge license fees","It prevents programmers from ever earning money","It makes software impossible to fix when bugs happen"], ans:2 },
-      { cat:"Lec 15 · Lab", q:"Q45. Where should students apply for mentors and space?", opts:["A car repair garage","A university or tech-park startup incubator (e.g., Astana Hub)","A traditional heavy-machinery factory","A hospital emergency department","A local supermarket warehouse"], ans:1 }
-    ]
-  }
-};
-
-const KEY = "ict_hub_wrong_v1";
-let saved = JSON.parse(localStorage.getItem(KEY) || '{"mega":[],"practice":[]}');
-let currentPack = "mega", pool = [], idx = 0, ok = 0, bad = 0, mistakes = [];
-
-function switchPack(pack) {
-  currentPack = pack;
-  document.getElementById("tab-mega").classList.toggle("active", pack === "mega");
-  document.getElementById("tab-practice").classList.toggle("active", pack === "practice");
-  toMenu();
-}
-
-function initMenu() {
-  const p = PACKS[currentPack];
-  document.getElementById("pack-title").textContent = p.title;
-  document.getElementById("pack-sub").textContent = p.sub;
-  const cats = [...new Set(p.items.map(x => x.cat))];
-  document.getElementById("filter-select").innerHTML =
-    `<option value="ALL">Все темы (${p.items.length})</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
-  const w = (saved[currentPack] || []).length;
-  document.getElementById("saved-info").textContent = w ? `Сохранённых ошибок в этом блоке: ${w}` : "Ошибок пока нет.";
-}
-
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function start(overrideIds = null) {
-  const p = PACKS[currentPack];
-  const cat = document.getElementById("filter-select").value;
-  const mode = document.getElementById("mode-select").value;
-  let list = p.items.map((x, i) => ({ ...x, id: i }));
-
-  if (overrideIds) list = list.filter(x => overrideIds.includes(x.id));
-  else {
-    if (cat !== "ALL") list = list.filter(x => x.cat === cat);
-    if (mode === "mistakes") list = list.filter(x => (saved[currentPack] || []).includes(x.id));
-  }
-  if (!list.length) return alert("Подходящих вопросов пока нет.");
-
-  pool = document.getElementById("shuffle-q").checked ? shuffle(list) : list;
-  idx = 0; ok = 0; bad = 0; mistakes = [];
-  document.getElementById("menu").classList.add("hidden");
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("game").classList.remove("hidden");
-  renderQ();
-}
-
-function renderQ() {
-  const item = pool[idx];
-  document.getElementById("counter").textContent = `${idx + 1} / ${pool.length}`;
-  document.getElementById("tag").textContent = item.cat;
-  document.getElementById("stats").textContent = `✓ ${ok} | ✗ ${bad}`;
-  document.getElementById("bar").style.width = `${(idx / pool.length) * 100}%`;
-  document.getElementById("q-text").textContent = item.q;
-  document.getElementById("fb").classList.remove("show");
-  document.getElementById("next-btn").disabled = true;
-
-  const baseOpts = item.opts.map((text, i) => ({ text, correct: i === item.ans }));
-  const opts = document.getElementById("shuffle-q").checked ? shuffle(baseOpts) : baseOpts;
-  const box = document.getElementById("opts");
-  box.innerHTML = "";
-  opts.forEach(o => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.textContent = o.text;
-    b.onclick = () => pick(b, o.correct, item, opts);
-    box.appendChild(b);
-  });
-}
-
-function pick(btn, isOk, item, opts) {
-  document.querySelectorAll(".opt").forEach((b, i) => {
-    b.disabled = true;
-    if (opts[i].correct) b.classList.add("ok");
-  });
-  const set = new Set(saved[currentPack] || []);
-  if (isOk) { ok++; set.delete(item.id); }
-  else { bad++; set.add(item.id); mistakes.push({ item, chosen: btn.textContent, right: item.opts[item.ans] }); }
-  saved[currentPack] = [...set];
-  localStorage.setItem(KEY, JSON.stringify(saved));
-
-  const fb = document.getElementById("fb");
-  fb.textContent = (isOk ? "✓ Верно! " : `✗ Верно: ${item.opts[item.ans]}. `) + (item.exp || "");
-  fb.classList.add("show");
-  document.getElementById("stats").textContent = `✓ ${ok} | ✗ ${bad}`;
-  document.getElementById("next-btn").disabled = false;
-}
-
-function nextQ() { idx++; idx < pool.length ? renderQ() : finish(); }
-
-function finish() {
-  document.getElementById("game").classList.add("hidden");
-  document.getElementById("result").classList.remove("hidden");
-  const pct = Math.round((ok / pool.length) * 100);
-  document.getElementById("score-pct").textContent = `${pct}%`;
-  document.getElementById("score-text").textContent = `Верно ${ok} из ${pool.length}, ошибок: ${bad}.`;
-  document.getElementById("retry-bad").style.display = mistakes.length ? "inline-block" : "none";
-  document.getElementById("mistakes-box").innerHTML = mistakes.map(m =>
-    `<div class="m-item"><div><b>${m.item.q}</b></div><div style="color:#f87171;">Твой ответ: ${m.chosen}</div><div style="color:#4ade80;">Верно: ${m.right}</div></div>`
-  ).join("");
-}
-
-function startMistakesOnly() { start(mistakes.map(m => m.item.id)); }
-
-function toMenu() {
-  initMenu();
-  document.getElementById("game").classList.add("hidden");
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("menu").classList.remove("hidden");
-}
-
-initMenu();
-</script>
-</body>
-</html>
+      { cat:"Lec 13 · Basic", q:"Q37. What is Electronic Business (e-business)?", opts:["Conducting business processes and trade
