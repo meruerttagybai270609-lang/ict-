@@ -3,167 +3,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICT Hub — Все тесты</title>
+<title>ICT Mega Quiz — 3 окна</title>
 <style>
   :root {
-    --bg: #0f172a; --card: #1e293b; --hover: #273549;
+    --bg: #0f172a; --card: #1e293b; --card-hover: #273549;
     --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
-    --ok: #22c55e; --ok-bg: rgba(34,197,94,0.16);
-    --bad: #ef4444; --bad-bg: rgba(239,68,68,0.16);
-    --border: #334155;
+    --accent-dark: #0284c7; --correct: #22c55e;
+    --correct-bg: rgba(34, 197, 94, 0.15); --wrong: #ef4444;
+    --wrong-bg: rgba(239, 68, 68, 0.15); --border: #334155;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg); color: var(--text); min-height: 100vh;
-    display: flex; justify-content: center; align-items: flex-start; padding: 16px;
+    display: flex; justify-content: center; align-items: center; padding: 16px;
   }
-  .app {
-    width: 100%; max-width: 840px; background: var(--card);
-    border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+  .container {
+    width: 100%; max-width: 860px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
   }
-  .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab {
-    flex: 1; min-width: 170px; padding: 12px 14px; border-radius: 12px;
-    border: 1px solid var(--border); background: #0f172a; color: var(--text);
-    font-weight: 700; cursor: pointer;
-  }
-  .tab.active { border-color: var(--accent); background: rgba(56,189,248,0.16); color: var(--accent); }
-  h1 { font-size: 1.55rem; color: var(--accent); margin-bottom: 6px; }
-  .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-  select, .btn { border-radius: 12px; font-size: 0.95rem; cursor: pointer; padding: 11px 16px; }
-  select { background: #0f172a; color: var(--text); border: 1px solid var(--border); flex: 1; min-width: 180px; }
-  .btn { background: var(--accent); color: #0f172a; border: none; font-weight: 700; }
-  .btn.sec { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .bar-wrap { background: #0f172a; height: 8px; border-radius: 999px; overflow: hidden; margin: 12px 0 16px; }
-  .bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
-  .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 0.86rem; }
-  .tag { background: rgba(56,189,248,0.16); color: var(--accent); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
-  .q { font-size: 1.12rem; line-height: 1.45; margin-bottom: 16px; }
-  .opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
-  .opt {
+  h1 { font-size: 1.75rem; color: var(--accent); margin-bottom: 6px; }
+  .subtitle { color: var(--muted); margin-bottom: 18px; font-size: 0.94rem; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .tab-btn {
     background: #0f172a; border: 1px solid var(--border); color: var(--text);
-    padding: 13px 15px; border-radius: 12px; text-align: left; cursor: pointer; font-size: 0.95rem;
+    padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 600;
+    display: flex; flex-direction: column; gap: 4px; align-items: center;
   }
-  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--hover); }
-  .opt.ok { border-color: var(--ok); background: var(--ok-bg); }
-  .opt.bad { border-color: var(--bad); background: var(--bad-bg); }
-  .fb { padding: 11px 14px; border-radius: 10px; background: #0f172a; border-left: 4px solid var(--accent); margin-bottom: 14px; display: none; font-size: 0.92rem; }
-  .fb.show { display: block; }
-  .score { font-size: 3rem; font-weight: 800; color: var(--accent); text-align: center; margin: 10px 0; }
-  .mistakes { max-height: 280px; overflow-y: auto; margin-top: 14px; }
-  .m-item { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 8px; font-size: 0.9rem; }
+  .tab-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.16); color: var(--accent); }
+  .tab-count { font-size: 0.8rem; color: var(--muted); }
+  .categories {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px; margin-bottom: 18px; max-height: 260px; overflow-y: auto;
+  }
+  .cat-btn {
+    background: #0f172a; border: 1px solid var(--border); color: var(--text);
+    padding: 11px 13px; border-radius: 12px; cursor: pointer; text-align: left;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .cat-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.15); font-weight: 600; }
+  .badge { font-size: 0.78rem; color: var(--muted); background: rgba(148,163,184,0.14); padding: 2px 8px; border-radius: 999px; }
+  .controls-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .btn { background: var(--accent); color: #0f172a; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .toggle-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+  .notice { background: rgba(15,23,42,0.7); border: 1px dashed var(--border); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+  .progress-wrap { background: #0f172a; height: 8px; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); width: 0%; transition: width 0.25s; }
+  .meta-bar { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+  .topic-tag { background: rgba(56,189,248,0.15); color: var(--accent); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+  .q-text { font-size: 1.15rem; line-height: 1.5; margin-bottom: 18px; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { background: #0f172a; border: 1px solid var(--border); color: var(--text); padding: 13px 15px; border-radius: 12px; text-align: left; cursor: pointer; line-height: 1.4; }
+  .opt-btn.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .opt-btn.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .explanation { background: rgba(15,23,42,0.75); border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; display: none; color: #cbd5e1; }
+  .explanation.show { display: block; }
+  .score-num { font-size: 3.2rem; font-weight: 800; color: var(--accent); text-align: center; margin: 10px 0; }
+  .mistakes-list { max-height: 320px; overflow-y: auto; margin-top: 16px; }
+  .mistake-item { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.9rem; }
   .hidden { display: none; }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="tabs">
-    <button class="tab active" id="tab-mega" onclick="switchPack('mega')">Мега-квиз (база)</button>
-    <button class="tab" id="tab-practice" onclick="switchPack('practice')">Практика (45)</button>
-    <button class="tab" id="tab-midterm" onclick="switchPack('midterm')">Midterm (от препод)</button>
-  </div>
+<div class="container">
+  <div id="menu-screen">
+    <h1>ICT Mega Quiz</h1>
+    <p class="subtitle">Три отдельных окна: База, Практика (45) и От преподавателя (147).</p>
 
-  <div id="menu">
-    <h1 id="pack-title">ICT Mega Quiz</h1>
-    <p class="sub" id="pack-sub"></p>
-    <div class="row">
-      <select id="filter-select"></select>
-      <select id="mode-select">
-        <option value="all">Режим: Все вопросы</option>
-        <option value="mistakes">Режим: Работа над ошибками</option>
-      </select>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-base" onclick="switchTab('base')">
+        <span>База (Мега-квиз)</span>
+        <span class="tab-count" id="count-base">0 вопросов</span>
+      </button>
+      <button class="tab-btn" id="tab-practice" onclick="switchTab('practice')">
+        <span>Практика</span>
+        <span class="tab-count" id="count-practice">0 / 45 вопросов</span>
+      </button>
+      <button class="tab-btn" id="tab-teacher" onclick="switchTab('teacher')">
+        <span>От преподавателя</span>
+        <span class="tab-count" id="count-teacher">0 / 147 вопросов</span>
+      </button>
     </div>
-    <div class="row" style="justify-content:space-between;">
-      <label style="color:var(--muted);font-size:0.9rem;display:flex;gap:8px;align-items:center;">
-        <input type="checkbox" id="shuffle-q" checked> Перемешать вопросы и ответы
-      </label>
-      <button class="btn" onclick="start()">Начать</button>
-    </div>
-    <p class="sub" id="saved-info" style="margin-top:10px;margin-bottom:0;"></p>
-  </div>
 
-  <div id="game" class="hidden">
-    <div class="meta">
-      <span id="counter"></span>
-      <span class="tag" id="tag"></span>
-      <span id="stats"></span>
-    </div>
-    <div class="bar-wrap"><div class="bar" id="bar"></div></div>
-    <div class="q" id="q-text"></div>
-    <div class="opts" id="opts"></div>
-    <div class="fb" id="fb"></div>
-    <div class="row" style="justify-content:space-between;margin-bottom:0;">
-      <button class="btn sec" onclick="toMenu()">← Меню</button>
-      <button class="btn" id="next-btn" onclick="nextQ()" disabled>Дальше →</button>
+    <div class="notice" id="tab-notice"></div>
+    <div class="categories" id="cat-grid"></div>
+    <div class="controls-row">
+      <label class="toggle-label"><input type="checkbox" id="shuffle-toggle" checked> Перемешивать вопросы и ответы</label>
+      <button class="btn" id="start-btn" onclick="startQuiz()">Начать тест</button>
     </div>
   </div>
 
-  <div id="result" class="hidden">
-    <h2 style="text-align:center;">Раунд завершён!</h2>
-    <div class="score" id="score-pct">0%</div>
-    <p class="sub" id="score-text" style="text-align:center;"></p>
-    <div class="row" style="justify-content:center;">
-      <button class="btn" id="retry-bad" onclick="startMistakesOnly()">Повторить ошибки</button>
-      <button class="btn sec" onclick="toMenu()">В меню</button>
+  <div id="quiz-screen" class="hidden">
+    <div class="meta-bar">
+      <span id="q-counter"></span>
+      <span class="topic-tag" id="q-topic"></span>
+      <span id="live-score"></span>
     </div>
-    <div class="mistakes" id="mistakes-box"></div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options-box"></div>
+    <div class="explanation" id="explanation-box"></div>
+    <div class="controls-row">
+      <button class="btn btn-secondary" onclick="goMenu()">← В меню</button>
+      <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>Дальше →</button>
+    </div>
+  </div>
+
+  <div id="result-screen" class="hidden">
+    <h2 style="text-align:center;">Тест завершён!</h2>
+    <div class="score-num" id="final-score">0%</div>
+    <p class="subtitle" id="final-detail" style="text-align:center;"></p>
+    <div class="controls-row" style="justify-content:center;">
+      <button class="btn" id="retry-mistakes-btn" onclick="retryMistakes()">Разобрать ошибки</button>
+      <button class="btn btn-secondary" onclick="startQuiz()">Пройти снова</button>
+      <button class="btn btn-secondary" onclick="goMenu()">В меню</button>
+    </div>
+    <div class="mistakes-list" id="mistakes-list"></div>
   </div>
 </div>
 
 <script>
-const PACKS = {
-  mega: {
-    title: "ICT Mega Quiz",
-    sub: "Базовые вопросы по Web, безопасности, сетям, БД и железу.",
-    items: [
-      { cat:"Web Authoring", q:"Which web development layer is responsible for formatting whole web pages (CSS)?", opts:["Presentation layer","Content layer","Behaviour layer","Database layer"], ans:0, exp:"CSS отвечает за оформление." },
-      { cat:"Security", q:"Which attack sends a fake email asking to click a link to a fake website?", opts:["Phishing","Pharming","Smishing","Vishing"], ans:0, exp:"Phishing — поддельные письма." },
-      { cat:"Databases", q:"What does SQL stand for?", opts:["Structured Query Language","Strong Question Language","Sequential Query Logic","Server Query Language"], ans:0, exp:"SQL = Structured Query Language." },
-      { cat:"Networks", q:"What is DNS used for?", opts:["Translating hostnames into IP addresses","Encrypting web traffic","Sending emails","Compressing files"], ans:0, exp:"DNS переводит домен в IP." },
-      { cat:"Hardware", q:"Which memory is volatile and temporarily holds active data?", opts:["RAM","ROM","HDD","SSD"], ans:0, exp:"RAM очищается при выключении." }
-    ]
-  },
-  practice: {
-    title: "ICT Practice Quest (Lectures 1–15)",
-    sub: "45 вопросов из ICT_Student_Practice.docx с проверкой по ключу.",
-    items: [
-      { cat:"Lec 1 · Basic", q:"Q1. What does the abbreviation ICT stand for?", opts:["International Computer and Television","Internal Calculation and Typing","Integrated Control and Testing","Internet and Cellular Transmission","Information and Communication Technologies"], ans:4 },
-      { cat:"Lec 1 · Intermediate", q:"Q2. How does ICT support the UN Sustainable Development Goals?", opts:["It improves access to quality education and green energy","It limits medical help to only rich cities","It stops developing countries from using computers","It replaces clean air with factory smoke","It increases plastic waste in oceans and rivers"], ans:0 },
-      { cat:"Lec 1 · Basic", q:"Q3. What is the main purpose of ICT in modern society?", opts:["To repair broken mechanical car engines","To grow fresh vegetables without sunlight","To store, process, and share digital information","To print paper books without using ink","To build wooden houses faster and cheaper"], ans:2 },
-      { cat:"Lec 2 · Basic", q:"Q4. What is a computer system?", opts:["A collection of internet cables inside a wall","Only the plastic monitor and keyboard on a desk","A single mobile game installed on a smartphone","A combination of hardware and software working together","A printed book about computer history"], ans:3 },
-      { cat:"Lec 2 · Intermediate", q:"Q5. What happens to data in RAM when you turn off the computer?", opts:["The data moves to the mouse","All data is saved to a CD","Nothing happens to the data","The data becomes twice as large","All data in RAM is erased"], ans:4 },
-      { cat:"Lec 2 · Lab", q:"Q6. Convert the binary number 1010 into a decimal number.", opts:["10","15","8","5","12"], ans:0 },
-      { cat:"Lec 3 · Basic", q:"Q7. What is computer software?", opts:["The wooden table where the laptop sits","A set of programs and instructions for hardware","The metal and plastic parts of a computer","The dust cover placed over a monitor","The electric cables connected to the wall"], ans:1 },
-      { cat:"Lec 3 · Intermediate", q:"Q8. How did early operating systems like MS-DOS differ from modern Windows?", opts:["MS-DOS required a high-speed internet link","MS-DOS worked only on touchscreens","MS-DOS could only run on smartphones","MS-DOS used text commands instead of icons","MS-DOS had built-in 3D virtual reality"], ans:3 },
-      { cat:"Lec 3 · Lab", q:"Q9. Calculate grades and create charts for 100 students. Which app is best?", opts:["File archiver software (e.g., 7-Zip)","Audio player software (e.g., VLC Media Player)","Spreadsheet software (e.g., Microsoft Excel)","Text editor software (e.g., Windows Notepad)","Image viewer software (e.g., Windows Photos)"], ans:2 },
-      { cat:"Lec 4 · Basic", q:"Q10. What does UI stand for in ICT?", opts:["Internal Utility","User Installation","Universal Internet","United Information","User Interface"], ans:4 },
-      { cat:"Lec 4 · Intermediate", q:"Q11. Why is a GUI usually better than a CLI for beginner users?", opts:["CLI can only be used by people who speak Latin","CLI does not work on modern laptops or desktops","GUI requires writing complex code for every click","Users can see visual icons instead of memorizing commands","GUI uses zero memory and zero processor power"], ans:3 },
-      { cat:"Lec 4 · Lab", q:"Q12. Typing 'mkdir lab4' in Terminal/CMD uses which interface?", opts:["Virtual Reality Interface","Graphical User Interface (GUI)","Voice User Interface (VUI)","Gesture Recognition Interface","Command Line Interface (CLI)"], ans:4 },
-      { cat:"Lec 5 · Basic", q:"Q13. What is a database?", opts:["An organized collection of structured data","A website for listening to radio stations","A physical box for storing old cables","A program used only for drawing cartoons","A type of wireless computer keyboard"], ans:0 },
-      { cat:"Lec 5 · Intermediate", q:"Q14. What are 'integrity constraints' in a database?", opts:["Cables that hold the server rack together","Passwords written on sticky notes","Limits on how many hours a student can study","Rules that ensure data is accurate and valid","The physical weight of the hard drive"], ans:3 },
-      { cat:"Lec 5 · Lab", q:"Q15. SELECT name FROM Students WHERE age > 18; returns:", opts:["Counts how many classrooms exist","Creates a new table called Students","Deletes all students younger than 18","Names of students who are older than 18","Ages of all teachers in the university"], ans:3 },
-      { cat:"Lec 6 · Basic", q:"Q16. What is Data Analysis?", opts:["Typing a letter in a word processor","Inspecting and cleaning data to find useful information","Deleting old photos from a mobile phone","Connecting a mouse to a laptop port","Installing an antivirus on a new PC"], ans:1 },
-      { cat:"Lec 6 · Intermediate", q:"Q17. Why is 'data cleaning' important before analyzing data?", opts:["To delete all numbers larger than ten","To change all text into uppercase letters","To fix missing values, duplicates, and errors","To wash the keyboard with soap and water","To make the file size much bigger"], ans:2 },
-      { cat:"Lec 6 · Lab", q:"Q18. 50 rows have 'Age = -5'. Which step fixes this?", opts:["Data cleaning (handling invalid values)","Data visualization (drawing a pie chart)","Hardware installation (adding RAM)","Data encryption (locking the file)","Data compression (creating a ZIP)"], ans:0 },
-      { cat:"Lec 7 · Basic", q:"Q19. What is a computer network?", opts:["Two or more devices connected to share data","A plastic cover for a laptop screen","A single computer disconnected from everything","A program for editing digital photos","A box of spare computer keyboards"], ans:0 },
-      { cat:"Lec 7 · Intermediate", q:"Q20. How does fiber-optic cable differ from copper twisted-pair cable?", opts:["Fiber-optic works only for short 1-meter distances","Fiber-optic sends data using pulses of light","Fiber-optic cannot carry internet traffic","Fiber-optic uses heavy iron bars inside","Fiber-optic is much slower than copper cable"], ans:1 },
-      { cat:"Lec 7 · Lab", q:"Q21. Is 192.168.1.15 a valid IPv4 format?", opts:["No, this is a physical MAC address","No, IPv4 addresses only use the digits 0 and 1","No, IPv4 addresses cannot contain dots","No, IPv4 addresses must contain 10 numbers","Yes, it has four numbers between 0 and 255"], ans:4 },
-      { cat:"Lec 8 · Basic", q:"Q22. What is cybersecurity?", opts:["Designing colorful logos for new websites","Protecting computers and networks from digital attacks","Building faster processors for gaming laptops","Repairing broken glass on mobile phones","Selling computer accessories in a mall"], ans:1 },
-      { cat:"Lec 8 · Intermediate", q:"Q23. How does Two-Factor Authentication (2FA) improve security?", opts:["It requires a second proof, like an SMS code, besides a password","It saves your password on public websites","It allows two different people to share one password","It automatically changes your username every hour","It removes the need to ever use a password"], ans:0 },
-      { cat:"Lec 8 · Lab", q:"Q24. Pirated game tracks keystrokes. What malware is this?", opts:["Database index file","Operating system kernel","Disk defragmenter utility","Trojan horse with spyware","Wi-Fi router firmware"], ans:3 },
-      { cat:"Lec 9 · Basic", q:"Q25. What is the World Wide Web (WWW)?", opts:["A brand of wireless computer keyboards","A single software program made by Microsoft","The physical copper cables under the ocean","A system of interlinked web pages accessed via the Internet","A local network inside one school classroom"], ans:3 },
-      { cat:"Lec 9 · Intermediate", q:"Q26. How does IMAP differ from POP3 when checking email?", opts:["IMAP syncs emails on the server across multiple devices","POP3 works only without an email address","POP3 creates websites using HTML and CSS","IMAP deletes all emails immediately after downloading","IMAP is used only for sending text messages via SMS"], ans:0 },
-      { cat:"Lec 9 · Lab", q:"Q27. In https://kaznu.kz/en/faculties, which part is the domain?", opts:["faculties","https","https://","/en/faculties","kaznu.kz"], ans:4 },
-      { cat:"Lec 10 · Basic", q:"Q28. What is a Data Center?", opts:["A battery pack for charging laptops","A folder on your desktop for family photos","A classroom where students learn to type","A small shop that sells mobile phone cases","A facility housing many servers and storage systems"], ans:4 },
-      { cat:"Lec 10 · Intermediate", q:"Q29. Main difference between IaaS, PaaS, and SaaS?", opts:["They are laws about internet privacy in Europe","They are programming languages for video games","They offer different levels of control from hardware to ready apps","They are cables used to connect monitors","They are three different brands of mobile phones"], ans:2 },
-      { cat:"Lec 10 · Lab", q:"Q30. Running Ubuntu inside Windows via VirtualBox is:", opts:["Cloud gaming streaming","Blockchain mining","Database normalization","Optical character recognition","Virtualization (Virtual Machine)"], ans:4 },
-      { cat:"Lec 11 · Basic", q:"Q31. What is multimedia in ICT?", opts:["A calculator that multiplies very large numbers","Connecting multiple power cables to one wall socket","Combining text, audio, images, animation, and video","Using only plain black-and-white text files","A keyboard with extra colorful keys"], ans:2 },
-      { cat:"Lec 11 · Intermediate", q:"Q32. Main difference between raster and vector graphics?", opts:["Raster images take zero bytes of disk space","Raster is for audio; vector is for video files","Vector images become blurry when zoomed in","Raster uses pixels; vector uses mathematical paths and shapes","Vector graphics can only show black and white"], ans:3 },
-      { cat:"Lec 11 · Lab", q:"Q33. Quickest solution for 20 large photos by email?", opts:["Send 20 empty emails with no attachments","Turn up the brightness of your laptop screen","Compress them into a ZIP archive or resize/compress to JPEG","Print all 20 photos and scan them again","Rename every file extension from .jpg to .txt"], ans:2 },
-      { cat:"Lec 12 · Basic", q:"Q34. What does IoT stand for?", opts:["Internal Office Technology","Internet of Things","International Online Television","Input Output Terminal","Integrated Optical Transmission"], ans:1 },
-      { cat:"Lec 12 · Intermediate", q:"Q35. What are the classic '3 Vs' that define Big Data?", opts:["Voltage, Vacuum, and Vector","Volume, Velocity, and Variety","Virus, Validation, and Version","Video, Voice, and Virtual","Visual, Verbal, and Variable"], ans:1 },
-      { cat:"Lec 12 · Lab", q:"Q36. Which branch of AI understands human text in chatbots?", opts:["Disk Partition Management","Computer Hardware Assembly","Natural Language Processing (NLP)","Optical Fiber Splicing","Network Cable Crimping"], ans:2 },
-      { cat:"Lec 13 · Basic", q:"Q37. What is Electronic Business (e-business)?", opts:["Conducting business processes and trade
+const BANKS = {
+  base: [
+    // Все 75 вопросов из прикреплённого ICT_Mega_Quiz.html
+    { cat: "Web Authoring (HTML/CSS)", q: "Which web development layer is responsible for formatting whole web pages or individual elements (stored in CSS)?", opts: ["Presentation layer", "Content layer", "Behaviour layer", "Database layer"], a: 0, exp: "Presentation layer = CSS, Content layer = HTML, Behaviour layer = scripting (JavaScript)." },
+    { cat: "Web Authoring (HTML/CSS)", q: "Which web development layer contains text, images, audio, video, and hyperlinks?", opts: ["Content layer (HTML)", "Presentation layer (CSS)", "Behaviour layer (JS)", "Server layer"], a: 0, exp: "Content layer is developed in HTML." },
+    { cat: "Web Authoring (HTML/CSS)", q: "In CSS, how must the center text alignment property be spelled to work properly?", opts: ["text-align: center;", "text-align: centre;", "align: center;", "font-align: middle;"], a: 0, exp: "In CSS code, American spelling 'center' must be used; 'centre' will not work." },
+    { cat: "Web Authoring (HTML/CSS)", q: "Which hexadecimal colour code represents full Red?", opts: ["#FF0000", "#00FF00", "#0000FF", "#FFFFFF"], a: 0, exp: "RGB hex format: #RRGGBB. Full red is #FF0000." },
+    { cat: "Web Authoring (HTML/CSS)", q: "What does the CSS property 'border-collapse: collapse;' do to a table?", opts: ["Merges adjacent borders into a single border", "Hides all table borders", "Makes borders 4px wide", "Separates each cell border"], a: 0, exp: "Border collapse merges double cell/table borders into one clean line." },
+    { cat: "Web Authoring (HTML/CSS)", q: "In a table stylesheet, which tag is used specifically to style internal gridlines?", opts: ["td", "tr", "table", "thead"], a: 0, exp: "The 'table' tag controls external borders; 'td' controls internal gridlines." },
+    { cat: "Web Authoring (HTML/CSS)", q: "What is the purpose of 'alternative text' (alt attribute) on an image in HTML?", opts: ["It displays if the image cannot be loaded", "It increases the image resolution", "It turns the image into a hyperlink", "It compresses the image file size"], a: 0, exp: "Alt text shows when an image fails to load and helps accessibility." },
+    { cat: "Web Authoring (HTML/CSS)", q: "What is the difference between an absolute file path and a relative file path?", opts: ["Absolute is the complete path to the file; relative is from the current directory", "Relative is used only for external websites", "Absolute paths cannot contain folders", "There is no difference"], a: 0, exp: "Absolute = full URL/path; Relative = path relative to the current HTML file." },
+    { cat: "Web Authoring (HTML/CSS)", q: "Which HTML tag is used to create an ordered (numbered) list?", opts: ["<ol>", "<ul>", "<li>", "<dl>"], a: 0, exp: "<ol> = ordered list (numbered), <ul> = unordered list (bullets)." },
+    { cat: "Web Authoring (HTML/CSS)", q: "Which HTML tag creates a hyperlink?", opts: ["<a>", "<link>", "<href>", "<url>"], a: 0, exp: "The anchor tag <a> with the href attribute creates hyperlinks." },
+    { cat: "Web Authoring (HTML/CSS)", q: "Which HTML element is used for the largest heading?", opts: ["<h1>", "<h6>", "<header>", "<title>"], a: 0, exp: "<h1> is the largest heading, <h6> is the smallest." },
+    { cat: "Web Authoring (HTML/CSS)", q: "What is the main advantage of using an external stylesheet (.css)?", opts: ["Reusability across multiple web pages for a consistent layout", "Faster internet speed for the server", "It encrypts the HTML code", "It embeds images directly into CSS"], a: 0, exp: "One .css file can be attached to many HTML pages for consistent styling." },
+    { cat: "Web Authoring (HTML/CSS)", q: "If Table1.css (yellow table) is attached first and Table2.css (blue table) is attached second, what colour is the table?", opts: ["Blue", "Yellow", "Green", "Transparent"], a: 0, exp: "Adding additional stylesheets overrides rules from previously attached stylesheets." },
+    { cat: "Web Authoring (HTML/CSS)", q: "Which protocol/application is needed to upload website files from your computer to hosting space?", opts: ["FTP (File Transfer Protocol)", "SMTP", "POP3", "DNS"], a: 0, exp: "FTP is used to transfer website files to a web host." },
+    { cat: "Security & Safety", q: "Which physical safety measure prevents tripping over trailing cables in an ICT lab?", opts: ["Use cable ducts to cover wires", "Use a firewall", "Keep drinks away from desks", "Ensure good room ventilation"], a: 0, exp: "Cable ducts and tucked-away cables eliminate trip hazards." },
+    { cat: "Security & Safety", q: "What is 'hacking'?", opts: ["Gaining unauthorised access to a computer system without permission", "Monitoring keystrokes with spyware", "Sending bulk junk emails", "Redirecting a URL via server code"], a: 0, exp: "Hacking is unauthorised access to a system." },
+    { cat: "Security & Safety", q: "Which attack sends an email that looks legitimate, asking you to click a link to a fake website to update your password?", opts: ["Phishing", "Pharming", "Smishing", "Vishing"], a: 0, exp: "Phishing uses fake emails." },
+    { cat: "Security & Safety", q: "What is 'Pharming'?", opts: ["Malicious code installed on a computer/server that redirects users to a fake website even when they type a valid URL", "Sending fake SMS prize messages", "Flooding a mailbox with spam", "Using a voice message to trick users"], a: 0, exp: "Pharming redirects legitimate URLs to fake sites." },
+    { cat: "Security & Safety", q: "What is 'Smishing'?", opts: ["SMS phishing using fake text messages claiming prizes or urgent bank alerts", "Voice mail phishing", "Email header spoofing", "Brute-force password cracking"], a: 0, exp: "Smishing = SMS phishing." },
+    { cat: "Security & Safety", q: "What does a firewall do?", opts: ["Examines network traffic and blocks/alerts users to potential risks", "Encrypts files on a USB drive", "Scans skin fingerprints", "Replicates itself across a network"], a: 0, exp: "A firewall filters network traffic." },
+    { cat: "Security & Safety", q: "What is 'Encryption'?", opts: ["Converting information into a meaningless form except for holders of a key", "Checking a user's fingerprint", "Deleting files permanently", "Blocking pop-up ads"], a: 0, exp: "Encryption scrambles data." },
+    { cat: "Security & Safety", q: "Which two features identify a website using a secure SSL server?", opts: ["https:// in the URL and a padlock icon in the browser", "http:// and a pop-up message", ".exe extension and a green background", "FTP login and a copyright symbol"], a: 0, exp: "SSL sites show https:// and a padlock icon." },
+    { cat: "Security & Safety", q: "Which biometric method has very high accuracy and cannot be replicated, but is very intrusive and expensive?", opts: ["Retina/Iris recognition", "Voice recognition", "Face recognition", "Fingerprint scan"], a: 0, exp: "Retina/iris scans are very accurate." },
+    { cat: "Security & Safety", q: "What is the main disadvantage of voice recognition?", opts: ["Low accuracy and can be affected by illness", "Very intrusive", "Requires huge storage", "Cannot work on cheap devices"], a: 0, exp: "Voice recognition has low accuracy." },
+    { cat: "Security & Safety", q: "Creating a fake website to deceive users (even if not strictly illegal in some contexts) is primarily a:", opts: ["Moral issue", "Hardware failure", "Physical safety hazard", "Network topology issue"], a: 0, exp: "Morality distinguishes right from wrong." },
+    { cat: "Security & Safety", q: "Which attack does NOT require a hardware or software tool?", opts: ["Social engineering", "Port scanning", "Spoofing", "Packet sniffing"], a: 0, exp: "Social engineering tricks people." },
+    { cat: "Security & Safety", q: "What does a 'packet sniffer' do?", opts: ["Captures data packets transmitted through a network", "Renders a network unusable", "Causes one computer to impersonate another", "Converts encrypted passwords to plain text"], a: 0, exp: "Packet sniffers capture network traffic." },
+    { cat: "Security & Safety", q: "Cracking a password by trying all possible alphanumeric combinations is called a _____ attack.", opts: ["Brute force", "Dictionary", "Smurf", "Man-in-the-middle"], a: 0, exp: "Brute force tries all combinations." },
+    { cat: "Security & Safety", q: "A computer attack that uses handler computers to control agent computers to attack a target is a:", opts: ["Distributed Denial of Service (DDoS) attack", "Smurf attack", "SYN flood", "Email spoofing"], a: 0, exp: "DDoS uses multiple agents." },
+    { cat: "Security & Safety", q: "To verify a message originated from the sender, a receiver compares the hashed message with:", opts: ["The decrypted signature of the sender", "The receiver's private key", "The sender's password", "The ISP's IP address"], a: 0, exp: "Digital signature verification." },
+    { cat: "Security & Safety", q: "In a public-key encryption scheme, to encrypt a message for someone, you use:", opts: ["The receiver's public key", "The receiver's private key", "The sender's private key", "The sender's public key"], a: 0, exp: "Encrypt with receiver's public key." },
+    { cat: "Security & Safety", q: "What is the key difference between a Virus and a Trojan horse?", opts: ["A virus replicates itself by attaching to files; a Trojan disguises itself as a legitimate program", "A Trojan replicates automatically without user action", "A virus cannot delete files", "A Trojan only infects hardware"], a: 0, exp: "Viruses self-replicate; Trojans disguise themselves." },
+    { cat: "Databases & Excel", q: "What does SQL stand for?", opts: ["Structured Query Language", "Strong Question Language", "Sequential Query Logic", "Server Query Language"], a: 0, exp: "SQL = Structured Query Language." },
+    { cat: "Databases & Excel", q: "Which SQL command is used to extract data from a database?", opts: ["SELECT", "GET", "OPEN", "EXTRACT"], a: 0, exp: "SELECT retrieves data." },
+    { cat: "Databases & Excel", q: "Which SQL command is used to modify existing records in a table?", opts: ["UPDATE", "SELECT", "DELETE", "INSERT"], a: 0, exp: "UPDATE modifies rows." },
+    { cat: "Databases & Excel", q: "In a relational database, what is a 'foreign key' used for?", opts: ["Establishing relationships between tables", "Uniquely identifying records within a single table", "Storing large text data", "Setting user permissions"], a: 0, exp: "Foreign key links tables." },
+    { cat: "Databases & Excel", q: "What is the correct order of database design stages?", opts: ["Requirements analysis → Conceptual → Logical → Physical", "Physical → Logical → Conceptual", "Logical → Conceptual → Physical", "Conceptual → Physical → Logical"], a: 0, exp: "Requirements → Conceptual → Logical → Physical." },
+    { cat: "Databases & Excel", q: "An ER diagram is the result of which database design stage?", opts: ["Conceptual design", "Logical design", "Physical design", "Testing"], a: 0, exp: "Conceptual design produces ER diagrams." },
+    { cat: "Databases & Excel", q: "Which database design stage depends directly on the chosen DBMS?", opts: ["Physical design", "Conceptual design", "Requirements analysis", "None"], a: 0, exp: "Physical design depends on DBMS." },
+    { cat: "Databases & Excel", q: "What is a common file format for flat file databases?", opts: ["CSV", "SQL", "JSON", "XML"], a: 0, exp: "CSV stores flat table data." },
+    { cat: "Databases & Excel", q: "What does an absolute cell reference in a spreadsheet look like?", opts: ["$A$1", "A1", "A1:A10", "#A1"], a: 0, exp: "$A$1 locks column and row." },
+    { cat: "Databases & Excel", q: "Which Excel function counts how many numeric entries are in a range?", opts: ["COUNT", "SUM", "NUM", "CHKNUM"], a: 0, exp: "COUNT counts numeric cells." },
+    { cat: "Databases & Excel", q: "What is the purpose of a pivot table in a spreadsheet?", opts: ["To summarize and analyze large sets of data", "To permanently delete duplicate entries", "To create a backup", "To lock cells from editing"], a: 0, exp: "Pivot tables summarize data." },
+    { cat: "Databases & Excel", q: "In SQL, what is the purpose of the GROUP BY clause?", opts: ["To aggregate data based on specific columns", "To sort data in ascending order", "To delete specific records", "To filter rows before grouping"], a: 0, exp: "GROUP BY groups rows for aggregation." },
+    { cat: "Networks & Internet", q: "What does a switch primarily do in a network?", opts: ["Directs data packets to specific devices using MAC addresses", "Converts analog signals to digital", "Connects a LAN to the internet", "Assigns IP addresses"], a: 0, exp: "Switches use MAC addresses." },
+    { cat: "Networks & Internet", q: "Which device connects a local network (LAN) to the internet or different networks together?", opts: ["Router", "Switch", "Bridge", "Hub"], a: 0, exp: "Routers connect networks." },
+    { cat: "Networks & Internet", q: "Which device is used to connect two LAN segments together?", opts: ["Bridge", "Router", "Modem", "Firewall"], a: 0, exp: "Bridge connects LAN segments." },
+    { cat: "Networks & Internet", q: "Which protocol provides reliable, error-checked transmission of data?", opts: ["TCP", "UDP", "IP", "DNS"], a: 0, exp: "TCP ensures reliable delivery." },
+    { cat: "Networks & Internet", q: "What is DNS used for?", opts: ["Translating hostnames (domains) into numeric IP addresses", "Encrypting web traffic", "Transferring emails", "Transferring web files"], a: 0, exp: "DNS resolves domain names to IPs." },
+    { cat: "Networks & Internet", q: "How many decimal numbers make up an IPv4 address, and what is their range?", opts: ["Four numbers between 0 and 255", "Two numbers between 0 and 128", "Six numbers between 0 and 255", "Four numbers between 0 and 16"], a: 0, exp: "4 octets, 0–255." },
+    { cat: "Networks & Internet", q: "Which protocol is used to transfer web pages (usually on TCP port 80)?", opts: ["HTTP", "FTP", "SMTP", "POP3"], a: 0, exp: "HTTP transfers web pages." },
+    { cat: "Networks & Internet", q: "Which protocol is used to send/transfer email over the Internet?", opts: ["SMTP", "POP3", "FTP", "HTTP"], a: 0, exp: "SMTP sends email." },
+    { cat: "Networks & Internet", q: "Into how many layers does the OSI model divide network communication?", opts: ["7 layers", "4 layers", "5 layers", "3 layers"], a: 0, exp: "OSI has 7 layers." },
+    { cat: "Networks & Internet", q: "Which OSI layer is responsible for determining the route (routing) between systems?", opts: ["Network layer (Layer 3)", "Transport layer (Layer 4)", "Data Link layer (Layer 2)", "Physical layer (Layer 1)"], a: 0, exp: "Layer 3 handles routing." },
+    { cat: "Networks & Internet", q: "How are signals encoded in fiber optic media?", opts: ["Light pulses", "Electrical voltages", "Radio waves", "Infrared heat"], a: 0, exp: "Fiber optics uses light pulses." },
+    { cat: "Networks & Internet", q: "What is a Uniform Resource Name (URN)?", opts: ["A name that uniquely identifies a resource without specifying its location", "A full web URL pointing to a page", "An email server identifier", "A numerical IP address"], a: 0, exp: "URN identifies a resource." },
+    { cat: "Hardware, OS & Files", q: "Which was the first computer prototype that used vacuum tubes?", opts: ["ENIAC", "Analytical Engine", "Abacus", "Hollerith Tabulating Machine"], a: 0, exp: "ENIAC used vacuum tubes." },
+    { cat: "Hardware, OS & Files", q: "Which memory is volatile and temporarily holds data for active tasks until power is turned off?", opts: ["RAM", "ROM", "HDD", "SSD"], a: 0, exp: "RAM is volatile." },
+    { cat: "Hardware, OS & Files", q: "Which type of storage provides the fastest access to data?", opts: ["Cache", "RAM", "SSD", "Hard disk"], a: 0, exp: "Cache is fastest." },
+    { cat: "Hardware, OS & Files", q: "Which memory chip holds computer configuration settings (date, boot order) and is powered by a small battery?", opts: ["CMOS", "RAM", "Cache", "Flash"], a: 0, exp: "CMOS stores BIOS settings." },
+    { cat: "Hardware, OS & Files", q: "What problem did UEFI solve compared to legacy BIOS?", opts: ["BIOS could only boot from hard drives of 2.1 TB or less", "BIOS could not use a keyboard", "BIOS only worked on Linux", "BIOS had too much RAM"], a: 0, exp: "UEFI supports drives > 2.1 TB." },
+    { cat: "Hardware, OS & Files", q: "What DOS command is used to make (create) a new directory?", opts: ["md", "cd", "rd", "ren"], a: 0, exp: "md = make directory." },
+    { cat: "Hardware, OS & Files", q: "What DOS command removes an existing empty directory?", opts: ["rd", "md", "cd", "del"], a: 0, exp: "rd = remove directory." },
+    { cat: "Hardware, OS & Files", q: "In Windows batch files (.bat), which command prevents commands from being displayed in the console?", opts: ["@echo off", "pause", "REM", "cls"], a: 0, exp: "@echo off hides commands." },
+    { cat: "Hardware, OS & Files", q: "How many bytes are in 1 kilobyte (binary standard)?", opts: ["1024 bytes", "1000 bytes", "512 bytes", "8 bytes"], a: 0, exp: "1 KB = 1024 bytes." },
+    { cat: "Hardware, OS & Files", q: "What is the purpose of the 'motherboard'?", opts: ["Connects all hardware components and provides sockets/circuitry for communication", "Provides electrical power", "Stores files permanently", "Converts analog to digital signals"], a: 0, exp: "Motherboard connects components." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "Which cloud service model provides access to fundamental resources like virtual machines and virtual storage?", opts: ["IaaS (Infrastructure as a Service)", "PaaS (Platform as a Service)", "SaaS (Software as a Service)", "HaaS"], a: 0, exp: "IaaS = infrastructure." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "Which cloud service model allows end users to use ready software applications over the Internet (e.g., Google Docs)?", opts: ["SaaS", "PaaS", "IaaS", "Private Cloud"], a: 0, exp: "SaaS = software as a service." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "Which cloud deployment model makes systems accessible only within a single organization?", opts: ["Private Cloud", "Public Cloud", "Community Cloud", "Hybrid Cloud"], a: 0, exp: "Private cloud." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "Which is NOT a cloud computing pricing model?", opts: ["Ladder", "Pay Per Use", "Subscription", "Perpetual License"], a: 0, exp: "Ladder is not a cloud pricing model." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "What is the process where each user sees a single view of available resources regardless of physical devices?", opts: ["Virtualization", "Encryption", "Scalability", "Normalization"], a: 0, exp: "Virtualization." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "Online tax filing is an example of which E-Government service?", opts: ["G2C (Government-to-Citizens)", "B2B", "C2C", "B2C"], a: 0, exp: "G2C." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "Which E-Commerce model does an online auction (like eBay) belong to?", opts: ["C2C (Consumer-to-Consumer)", "B2B", "B2C", "G2C"], a: 0, exp: "C2C." },
+    { cat: "Cloud, E-Gov & E-Commerce", q: "What is an Electronic Signature?", opts: ["Data in electronic form logically associated with other data, used by the signatory to sign", "A scanned photo of a handwritten signature", "A Wi-Fi password", "An IP address"], a: 0, exp: "Electronic signature." },
+    { cat: "Multimedia, HCI & Numbers", q: "What is the main disadvantage of raster graphics?", opts: ["Loss of quality (pixelation) when resized", "Very small file size", "Cannot display photos", "Uses only mathematical formulas"], a: 0, exp: "Pixelation on resize." },
+    { cat: "Multimedia, HCI & Numbers", q: "What is the difference between linear and non-linear multimedia?", opts: ["Non-linear allows user control/interactivity; linear does not", "Linear is always a video game", "Non-linear has no audio", "Linear cannot be stored digitally"], a: 0, exp: "Interactivity." }
+  ],
+  practice: [], // Сюда вставляется массив из 45 вопросов практики
+  teacher: []   // Сюда вставляется массив из 147 вопросов от преподавателя
+};
+
+let currentTab = "base", selectedCat = "ALL", pool = [], idx = 0, score = 0, mistakes = [];
+
+function updateCounts() {
+  document.getElementById("count-base").textContent = `${BANKS.base.length} вопросов`;
+  document.getElementById("count-practice").textContent = `${BANKS.practice.length} / 45 вопросов`;
+  document.getElementById("count-teacher").textContent = `${BANKS.teacher.length} / 147 вопросов`;
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  selectedCat = "ALL";
+  ["base", "practice", "teacher"].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
+  });
+  renderMenu();
+}
+
+function renderMenu() {
+  updateCounts();
+  const list = BANKS[currentTab];
+  const notice = document.getElementById("tab-notice");
+  const startBtn = document.getElementById("start-btn");
+
+  if (!list.length) {
+    notice.textContent = currentTab === "practice"
+      ? "Файл практики (45 вопросов) не был прикреплён в этом чате — вставь массив в BANKS.practice."
+      : "Файл от преподавателя (147 вопросов) не был прикреплён в этом чате — вставь массив в BANKS.teacher.";
+    document.getElementById("cat-grid").innerHTML = "";
+    startBtn.disabled = true;
+    return;
+  }
+
+  notice.textContent = currentTab === "base"
+    ? `Загружено ${list.length} вопросов из ICT_Mega_Quiz.html. Остальные вопросы из Воп1.doc / Воп2.doc / final / ICT_baza можно дописать в BANKS.base.`
+    : `Загружено вопросов: ${list.length}.`;
+  startBtn.disabled = false;
+
+  const counts = {};
+  list.forEach(q => counts[q.cat] = (counts[q.cat] || 0) + 1);
+  let html = `<button class="cat-btn ${selectedCat === 'ALL' ? 'active' : ''}" onclick="selectCat('ALL')"><span>Все темы</span><span class="badge">${list.length}</span></button>`;
+  for (const [cat, c] of Object.entries(counts)) {
+    html += `<button class="cat-btn ${selectedCat === cat ? 'active' : ''}" onclick="selectCat('${cat}')"><span>${cat}</span><span class="badge">${c}</span></button>`;
+  }
+  document.getElementById("cat-grid").innerHTML = html;
+}
+
+function selectCat(cat) { selectedCat = cat; renderMenu(); }
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customPool = null) {
+  const doShuffle = document.getElementById("shuffle-toggle").checked;
+  const src = BANKS[currentTab];
+  const base = customPool ?? (selectedCat === "ALL" ? src : src.filter(q => q.cat === selectedCat));
+  pool = doShuffle ? shuffle(base) : [...base];
+  idx = 0; score = 0; mistakes = [];
+  document.getElementById("menu-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = pool[idx];
+  document.getElementById("q-counter").textContent = `Вопрос ${idx + 1} / ${pool.length}`;
+  document.getElementById("q-topic").textContent = q.cat;
+  document.getElementById("live-score").textContent = `Верно: ${score} | Ошибок: ${mistakes.length}`;
+  document.getElementById("progress-bar").style.width = `${(idx / pool.length) * 100}%`;
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("explanation-box").classList.remove("show");
+  document.getElementById("next-btn").disabled = true;
+
+  const opts = q.opts.map((text, i) => ({ text, isCorrect: i === q.a }));
+  const displayOpts = document.getElementById("shuffle-toggle").checked ? shuffle(opts) : opts;
+  const box = document.getElementById("options-box");
+  box.innerHTML = "";
+  displayOpts.forEach(o => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = o.text;
+    btn.onclick = () => pickAnswer(btn, o.isCorrect, q, displayOpts);
+    box.appendChild(btn);
+  });
+}
+
+function pickAnswer(btn, isCorrect, q, displayOpts) {
+  document.querySelectorAll(".opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (displayOpts[i].isCorrect) b.classList.add("correct");
+  });
+  if (isCorrect) score++;
+  else {
+    btn.classList.add("wrong");
+    mistakes.push({ q: q.q, chosen: btn.textContent, right: q.opts[q.a], raw: q });
+  }
+  const exp = document.getElementById("explanation-box");
+  exp.textContent = (isCorrect ? "✓ Верно! " : "✗ Ошибка. ") + (q.exp || "");
+  exp.classList.add("show");
+  document.getElementById("live-score").textContent = `Верно: ${score} | Ошибок: ${mistakes.length}`;
+  document.getElementById("next-btn").disabled = false;
+}
+
+function nextQuestion() { idx++; idx < pool.length ? renderQuestion() : showResults(); }
+
+function showResults() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+  const pct = pool.length ? Math.round((score / pool.length) * 100) : 0;
+  document.getElementById("final-score").textContent = `${pct}%`;
+  document.getElementById("final-detail").textContent = `Правильно: ${score} из ${pool.length}. Ошибок: ${mistakes.length}.`;
+  document.getElementById("retry-mistakes-btn").style.display = mistakes.length ? "inline-block" : "none";
+  document.getElementById("mistakes-list").innerHTML = mistakes.length
+    ? mistakes.map(m => `<div class="mistake-item"><div><b>${m.q}</b></div><div style="color:#f87171;">Твой ответ: ${m.chosen}</div><div style="color:#4ade80;">Верно: ${m.right}</div></div>`).join("")
+    : `<p style="text-align:center;color:#4ade80;font-weight:600;">Без ошибок!</p>`;
+}
+
+function retryMistakes() { startQuiz(mistakes.map(m => m.raw)); }
+function goMenu() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("menu-screen").classList.remove("hidden");
+}
+
+renderMenu();
+</script>
+</body>
+</html>
