@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>RSE Quiz Arena — Mobile</title>
+  <style>
+    /* =====================================================================
+       MOBILE-FIRST ZERO-DEPENDENCY THEME
+       ===================================================================== */
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --orange: #f97316;
+      --rose: #f43f5e;
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(249, 115, 22, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 45%);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 16px;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Sticky Mobile Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      min-height: 44px;
+      padding: 2px 4px;
+      border-radius: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #06101e;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-title span {
+      color: var(--cyan);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.15;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hud-pill.xp {
+      color: var(--cyan);
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Home Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      width: fit-content;
+    }
+
+    .hero h1 {
+      margin: 8px 0 6px;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+
+    .hero h1 .grad {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(11, 17, 32, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.emerald { color: var(--emerald); }
+    .stat-val.orange { color: var(--orange); }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .rank-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    /* Mode Selector */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      min-height: 48px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px 10px;
+      transition: background 0.18s, color 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+
+    .mode-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .mode-btn.active.game {
+      background: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+    }
+
+    .mode-btn.active.practice {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .reset-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: underline;
+      min-height: 36px;
+      padding: 4px 6px;
+    }
+
+    /* Lecture Grid */
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .lecture-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h1 { font-size: 32px; }
+    }
+
+    @media (min-width: 900px) {
+      .lecture-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .lec-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 132px;
+      transition: transform 0.12s, border-color 0.18s;
+    }
+
+    .lec-card:active {
+      transform: scale(0.98);
+    }
+
+    .lec-card.cyan { border-color: rgba(34, 211, 238, 0.35); }
+    .lec-card.emerald { border-color: rgba(16, 185, 129, 0.35); }
+    .lec-card.orange { border-color: rgba(249, 115, 22, 0.35); }
+
+    .lec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lec-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+    }
+
+    .lec-card.emerald .lec-tag {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+    }
+
+    .lec-card.orange .lec-tag {
+      background: rgba(249, 115, 22, 0.14);
+      color: #fb923c;
+    }
+
+    .lec-emoji {
+      font-size: 24px;
+    }
+
+    .lec-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .lec-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .prog-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.25s ease;
+    }
+
+    .boss-card {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(244, 63, 94, 0.18));
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      border-radius: var(--radius);
+      padding: 18px;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .boss-card {
+        grid-column: span 2;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .boss-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--orange), var(--rose));
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    /* Quiz Screen */
+    .quiz-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quiz-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .q-badge.streak {
+      color: #fdba74;
+      border-color: rgba(249, 115, 22, 0.4);
+      background: rgba(249, 115, 22, 0.12);
+    }
+
+    .q-badge.xp {
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .timer-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--orange);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    .timer-fill.danger {
+      background: var(--rose);
+    }
+
+    .timer-txt {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fdba74;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .timer-txt.danger {
+      color: #fda4af;
+    }
+
+    .q-topic {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.38;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(11, 17, 32, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-label {
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald);
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: var(--rose);
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.45;
+    }
+
+    /* Feedback Card */
+    .feedback {
+      margin-top: 16px;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feedback.ok {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .feedback.bad {
+      background: rgba(244, 63, 94, 0.1);
+      border-color: rgba(244, 63, 94, 0.5);
+    }
+
+    .fb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .fb-head.ok { color: #34d399; }
+    .fb-head.bad { color: #fb7185; }
+
+    .fb-xp {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .fb-exp {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      color: #06131f;
+      font-size: 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Results Screen */
+    .res-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .res-emoji {
+      font-size: 56px;
+      line-height: 1;
+    }
+
+    .res-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .res-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .res-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .res-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .res-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 520px) {
+      .res-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mistake-item {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mistake-item + .mistake-item {
+      margin-top: 10px;
+    }
+
+    .mistake-q {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mistake-a {
+      font-size: 13px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    .mistake-e {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Inline Confirm Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-box h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .danger-btn {
+      min-height: 46px;
+      border-radius: 12px;
+      background: var(--rose);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="btn-brand" class="brand-btn">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RSE <span>Quiz Arena</span></div>
+          <div class="brand-sub">Prof. Dr. Vitalii Ivanov • 2026</div>
+        </div>
+      </button>
+
+      <div class="hud-actions">
+        <div class="hud-pill xp">⚡ <span id="hud-xp">0</span> XP</div>
+        <button type="button" id="btn-sound" class="icon-btn" aria-label="Sound">🔇</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home">
+      <div class="card hero">
+        <div>
+          <div class="hero-badge">7 LECTURES • 140 QUESTIONS • OFFLINE</div>
+          <h1>Robotic Systems <span class="grad">Engineering</span></h1>
+          <p>Mobile exam trainer across all 7 course lectures: ISO standards, kinematics, Industry 4.0 &amp; 5.0, OEE, robot architectures, and mechatronics.</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div id="stat-xp" class="stat-val cyan">0</div>
+            <div class="stat-lbl">Total XP</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-done" class="stat-val emerald">0/7</div>
+            <div class="stat-lbl">Lectures</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-best-streak" class="stat-val orange">0</div>
+            <div class="stat-lbl">Best Combo</div>
+          </div>
+        </div>
+
+        <div class="rank-bar">
+          <span>Your Rank</span>
+          <span id="hud-rank">🌱 Novice</span>
+        </div>
+
+        <div>
+          <div class="mode-switch" role="group" aria-label="Game Mode">
+            <button type="button" id="mode-game" class="mode-btn active game">
+              🎮 Game Mode
+              <small>3 lives • 25s timer</small>
+            </button>
+            <button type="button" id="mode-practice" class="mode-btn practice">
+              📘 Practice Mode
+              <small>No lives &amp; no timer</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>▸ Choose a Lecture</h2>
+        <button type="button" id="btn-reset" class="reset-link">Reset Progress</button>
+      </div>
+
+      <div id="lecture-grid" class="lecture-grid"></div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden">
+      <div class="quiz-wrap">
+        <div class="quiz-hud">
+          <button type="button" id="btn-quiz-back" class="back-btn">← Menu</button>
+          <div class="quiz-badges">
+            <div id="quiz-hearts" class="q-badge">❤️❤️❤️</div>
+            <div class="q-badge streak">🔥 <span id="quiz-streak">0</span> <span id="quiz-mult">x1</span></div>
+            <div class="q-badge xp">⚡ <span id="quiz-xp">0</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="prog-row">
+            <span id="quiz-lec-title">Lecture 1</span>
+            <span id="quiz-counter">1 / 20</span>
+          </div>
+          <div class="prog-track">
+            <div id="quiz-progress" class="prog-fill" style="width: 5%"></div>
+          </div>
+          <div id="timer-row" class="timer-row">
+            <div class="timer-track">
+              <div id="timer-fill" class="timer-fill" style="width: 100%"></div>
+            </div>
+            <div id="timer-txt" class="timer-txt">25s</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="q-topic" class="q-topic">TOPIC</div>
+          <h2 id="q-text" class="q-text"></h2>
+
+          <div id="options-list" class="options-list"></div>
+
+          <div id="feedback-box" class="feedback hidden">
+            <div id="fb-head" class="fb-head ok">
+              <span id="fb-title">✓ Correct!</span>
+              <span id="fb-xp" class="fb-xp">+20 XP</span>
+            </div>
+            <p id="fb-exp" class="fb-exp"></p>
+            <button type="button" id="btn-next" class="primary-btn">Next Question →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden">
+      <div class="quiz-wrap">
+        <div class="card res-center">
+          <div id="res-emoji" class="res-emoji">🏆</div>
+          <div>
+            <h2 id="res-title" class="res-title">Great Job!</h2>
+            <p id="res-sub" class="res-sub"></p>
+          </div>
+
+          <div class="res-grid">
+            <div class="stat-box">
+              <div id="res-acc" class="stat-val emerald">0%</div>
+              <div class="stat-lbl">Accuracy</div>
+            </div>
+            <div class="stat-box">
+              <div id="res-correct" class="stat-val">0/20</div>
+              <div class="stat-lbl">Correct</div>
+            </div>
+            <div class="stat-box">
+              <div id="res-xp" class="stat-val cyan">+0</div>
+              <div class="stat-lbl">XP</div>
+            </div>
+            <div class="stat-box">
+              <div id="res-streak" class="stat-val orange">0</div>
+              <div class="stat-lbl">Best Combo</div>
+            </div>
+          </div>
+
+          <div class="res-actions">
+            <button type="button" id="btn-retry" class="primary-btn">Play Again</button>
+            <button type="button" id="btn-home" class="secondary-btn">Back to Lectures</button>
+          </div>
+        </div>
+
+        <div id="mistakes-card" class="card hidden">
+          <h3 style="margin:0 0 12px; font-size:16px; color:#fb7185;">⚠️ Mistake Review (<span id="mistakes-count">0</span>)</h3>
+          <div id="mistakes-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Robotic Systems Engineering • Mobile Exam Trainer</div>
+  </main>
+
+  <!-- CUSTOM MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modal-title">Confirm</h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="secondary-btn" style="min-height:46px;">Cancel</button>
+        <button type="button" id="modal-confirm" class="danger-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =====================================================================
+     1. SAFE STORAGE (with in-memory fallback for private/WebView modes)
+     ===================================================================== */
+  var STORAGE_KEY = 'rse_quiz_arena_mobile_en_v1';
+  var memoryProgress = { totalXp: 0, bestStreak: 0, lectures: {} };
+
+  function loadProgress() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          memoryProgress = {
+            totalXp: Number(parsed.totalXp) || 0,
+            bestStreak: Number(parsed.bestStreak) || 0,
+            lectures: parsed.lectures && typeof parsed.lectures === 'object' ? parsed.lectures : {}
+          };
+        }
+      }
+    } catch (e) {
+      /* ignore storage restrictions */
+    }
+    return memoryProgress;
+  }
+
+  function saveProgress() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryProgress));
+    } catch (e) {
+      /* keep working with in-memory state */
+    }
+  }
+
+  /* =====================================================================
+     2. OPTIONAL LAZY SOUND ENGINE (Muted by default, fully try/catch)
+     ===================================================================== */
+  var soundEnabled = false;
+  var audioCtx = null;
+
+  function playTone(freq, dur, type, vol, delay) {
+    if (!soundEnabled) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var now = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol || 0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    } catch (e) {}
+  }
+
+  function sfxOk() {
+    playTone(523.25, 0.12, 'triangle', 0.08, 0);
+    playTone(659.25, 0.16, 'triangle', 0.08, 0.08);
+    playTone(783.99, 0.2, 'triangle', 0.08, 0.16);
+  }
+  function sfxBad() {
+    playTone(230, 0.16, 'sawtooth', 0.05, 0);
+    playTone(180, 0.25, 'sawtooth', 0.05, 0.1);
+  }
+  function sfxTap() {
+    playTone(460, 0.05, 'sine', 0.04, 0);
+  }
+  function sfxDone() {
+    playTone(523.25, 0.2, 'triangle', 0.08, 0);
+    playTone(659.25, 0.2, 'triangle', 0.08, 0.09);
+    playTone(783.99, 0.22, 'triangle', 0.08, 0.18);
+    playTone(1046.5, 0.28, 'triangle', 0.08, 0.27);
+  }
+
+  /* =====================================================================
+     3. QUESTION BANK (7 Lectures x 20 Questions = 140 Questions)
+     ===================================================================== */
+  var LECTURES = [
+    {
+      id: 'l1', num: 1, color: 'cyan', icon: '🏭',
+      title: 'Modern Manufacturing & Engineering Systems',
+      short: 'Manufacturing Systems',
+      questions: [
+        { tag: 'Etymology', q: 'Which roots form the term "Manufacturing"?', o: ['Latin manū (hand) + Middle French facture (making)', 'Greek mechane (machine) + Latin ratio (calculation)', 'Latin faber (smith) + English system', 'German werk (work) + Latin forma'], a: 0, e: 'Manufacturing derives from Latin "manū" (by hand) and Middle French "facture" (process of making).' },
+        { tag: 'WTO Statistics', q: 'What share of global merchandise exports (WTO) comes from manufacturing?', o: ['71% ($12.1T of $17T)', '35% ($5.9T of $17T)', '52% ($8.8T of $17T)', '88% ($14.9T of $17T)'], a: 0, e: 'According to WTO data, manufacturing accounts for 71% of global exports ($12.1T out of $17T).' },
+        { tag: 'Global Metrics', q: 'What are manufacturing shares in global employment (ILO) and global GDP (World Bank)?', o: ['13.6% employment and 17.0% GDP', '25.0% employment and 40.0% GDP', '8.2% employment and 11.5% GDP', '31.4% employment and 22.8% GDP'], a: 0, e: 'ILO estimates manufacturing employment at 13.6%, while the World Bank reports its GDP share at 17.0%.' },
+        { tag: 'Requirements', q: 'How many core requirements for modern manufacturing are highlighted in Lecture 1?', o: ['6 requirements', '3 requirements', '10 requirements', '4 requirements'], a: 0, e: 'Six core requirements define the competitiveness of modern manufacturing systems.' },
+        { tag: 'Sectors', q: 'How many primary industry sectors are commonly distinguished?', o: ['4 sectors', '2 sectors', '5 sectors', '7 sectors'], a: 0, e: 'Industry is classified into 4 main sectors (Primary, Secondary, Tertiary, and Quaternary).' },
+        { tag: 'Systems View', q: 'Which 4 subsystems form manufacturing as an integrated engineering system?', o: ['Electrical, Mechanical, Software, Data', 'Pneumatic, Hydraulic, Thermal, Chemical', 'CAD, CAM, ERP, CRM', 'Marketing, Finance, HR, Logistics'], a: 0, e: 'Modern manufacturing integrates electrical, mechanical, software, and data subsystems.' },
+        { tag: 'Hierarchy', q: 'What is the correct manufacturing hierarchy from bottom to top?', o: ['Component → Machine → Workstation → Cell → Line → Smart Factory → Supply Chain', 'Supply Chain → Line → Cell → Machine → Component', 'Machine → Component → Line → Cell → Smart Factory', 'Component → Cell → Workstation → Machine → Line'], a: 0, e: 'It scales from an individual Component up to the global Supply Chain.' },
+        { tag: 'Lifecycle', q: 'Which 4 phases make up the Product Lifecycle?', o: ['Design, Production, Operation, Lifecycle (End-of-Life)', 'Idea, Sales, Repair, Disposal', 'CAD, CNC, QA, Shipping', 'Research, Prototyping, Marketing, Recycling'], a: 0, e: 'The full lifecycle covers design, production, operation, and end-of-life management.' },
+        { tag: 'DFX', q: 'What do DFM, DFA, and DFS stand for?', o: ['Design for Manufacturing, Assembly, Serviceability', 'Data for Machines, Automation, Sensors', 'Digital Factory Management, Analysis, Security', 'Dynamic Flow Modeling, Allocation, Scheduling'], a: 0, e: 'DFX methods optimize parts for manufacturability (DFM), assembly (DFA), and serviceability (DFS).' },
+        { tag: 'Terminology', q: 'Which term refers to physical machines that execute operations (e.g., CNCs, robots)?', o: ['Equipment', 'Tooling', 'Process', 'Product'], a: 0, e: 'Equipment denotes capital machines/robots, whereas Tooling refers to part-specific fixtures and end-effectors.' },
+        { tag: 'Tooling', q: 'How does Tooling differ from Equipment?', o: ['Tooling consists of specialized fixtures/attachments for a specific part or operation', 'Tooling is only CNC software', 'Tooling always costs more than the entire factory', 'They are exact synonyms'], a: 0, e: 'Tooling adapts general-purpose equipment to a concrete product and process.' },
+        { tag: 'Evolution', q: 'What is the sequence of manufacturing evolution stages (Stages 1–4) in the lecture?', o: ['Manual → Mechanization → Automation → Smart Factory', 'Automation → Manual → Digitization → AI', 'Mechanization → Manual → Smart Factory → Robotics', 'Manual → Electricity → Lean → Quantum'], a: 0, e: 'Evolution progresses from manual work to mechanization, automation, and the smart factory.' },
+        { tag: 'Maturity', q: 'Which maturity/efficiency levels correspond to L1 and L5 in the manufacturing maturity model?', o: ['L1: 15%, L5: 98%', 'L1: 50%, L5: 100%', 'L1: 5%, L5: 75%', 'L1: 30%, L5: 90%'], a: 0, e: 'Level L1 starts around 15%, while L5 (autonomous/optimized) reaches 98%.' },
+        { tag: 'Robot Structure', q: 'Which item is NOT one of the core components of an industrial robot?', o: ['Commercial ERP billing server', 'Manipulator and actuators', 'End-effector', 'Controller and sensors'], a: 0, e: 'Core robot elements include the manipulator, actuators, end-effector, controller, and sensors.' },
+        { tag: 'Precision', q: 'What repeatability benchmark is cited for high-precision robots in Lecture 1?', o: ['±0.01 mm', '±1.5 mm', '±5.0 mm', '±0.5 cm'], a: 0, e: 'Modern precision manipulators achieve repeatability on the order of ±0.01 mm.' },
+        { tag: 'Triad', q: 'Which 3 elements form the socio-technical triad?', o: ['Technology, People, Organization', 'Hardware, Software, Firmware', 'Cost, Quality, Time', 'Robots, Cobots, Humans'], a: 0, e: 'Sustainable adoption balances technology with people and organizational design.' },
+        { tag: 'Industry 5.0', q: 'What share of workforce focus corresponds to physical labor in Industry 5.0?', o: ['20%', '85%', '75%', '90%'], a: 0, e: 'Routine physical labor drops to ~20%, shifting toward orchestration (85%), creativity (75%), and safety/ethics (90%).' },
+        { tag: 'Industry 5.0', q: 'Which workforce focus area reaches 85% in Industry 5.0?', o: ['System orchestration', 'Manual welding', 'Box folding', 'Pallet lifting'], a: 0, e: 'Operators increasingly orchestrate complex automated and AI-enabled systems (85%).' },
+        { tag: 'Industry 5.0', q: 'What share of focus is assigned to safety and ethics in the workforce model?', o: ['90%', '15%', '40%', '55%'], a: 0, e: 'Safety, reliability, and ethical governance carry a 90% emphasis.' },
+        { tag: 'Control', q: 'What links product, process, and equipment into a governed operating loop?', o: ['Control system', 'HR department', 'Marketing plan', 'Shipping dock'], a: 0, e: 'The control system coordinates equipment actions and enforces process parameters.' }
+      ]
+    },
+    {
+      id: 'l2', num: 2, color: 'emerald', icon: '⚙️',
+      title: 'Fundamentals & Trends in Manufacturing Automation',
+      short: 'Automation Fundamentals',
+      questions: [
+        { tag: 'Control Loop', q: 'Which step sequence represents the basic automation control loop?', o: ['Sense → Decide → Act → Verify', 'Act → Sense → Buy → Sell', 'Decide → Act → Ignore → Repeat', 'Verify → Sense → Stop → Act'], a: 0, e: 'Sensors read (Sense), controllers decide (Decide), actuators execute (Act), and feedback checks results (Verify).' },
+        { tag: 'OEE', q: 'What is the formula for OEE (Overall Equipment Effectiveness)?', o: ['Availability × Performance × Quality', 'Speed + Cost + Safety', 'Profit / CAPEX × 100%', 'Output / Input − Scrap'], a: 0, e: 'OEE equals Availability multiplied by Performance multiplied by Quality.' },
+        { tag: 'OEE', q: 'Which OEE score is considered world-class?', o: ['85% and above', '45%', '60%', '99.99%'], a: 0, e: 'An OEE of 85% or higher is widely treated as the world-class benchmark.' },
+        { tag: 'ISO 9283', q: 'What typical repeatability (R) and accuracy (A) values are cited for FANUC/KUKA robots under ISO 9283?', o: ['R = ±0.02 mm, A = ±0.08 mm', 'R = ±2.0 mm, A = ±0.02 mm', 'R = ±0.5 mm, A = ±1.0 mm', 'R = ±0.001 mm, A = ±0.001 mm'], a: 0, e: 'Repeatability is typically much tighter than absolute accuracy: ±0.02 mm vs. ±0.08 mm.' },
+        { tag: 'Safety Standards', q: 'Which standards govern risk assessment and safety-related control systems for machinery?', o: ['ISO 12100 and ISO 13849', 'ISO 9001 and ISO 14001', 'IEEE 802.11 and MQTT', 'IEC 61131-3 and VDMA'], a: 0, e: 'ISO 12100 defines risk assessment principles, while ISO 13849 covers safety-related control parts.' },
+        { tag: 'Economics', q: 'What is the linear formula for Total Cost (TC)?', o: ['TC = F + v × Q', 'TC = F / Q − v', 'TC = v + F × Q', 'TC = Q² + F'], a: 0, e: 'Here F is fixed cost, v is variable cost per unit, and Q is production quantity.' },
+        { tag: 'Break-Even', q: 'Comparing $50k + $30Q and $350k + $5Q, at what volume (Q) do total costs match?', o: ['12,000 units ($410k)', '5,000 units ($200k)', '20,000 units ($650k)', '1,200 units ($86k)'], a: 0, e: '50,000 + 30Q = 350,000 + 5Q → 25Q = 300,000 → Q = 12,000 units ($410,000).' },
+        { tag: 'Automation Types', q: 'Which automation type best fits high-volume production of a single unchanged part?', o: ['Fixed (hard) automation', 'Manual labor', 'FMS', 'Rapid prototyping'], a: 0, e: 'Fixed automation maximizes throughput at the expense of product flexibility.' },
+        { tag: 'FMS', q: 'Which automation type supports multiple part families with fast changeover?', o: ['Flexible Manufacturing System (FMS)', 'Fixed automation', 'Transfer line', 'Manual-only bench'], a: 0, e: 'FMS combines programmable machines with automated material handling.' },
+        { tag: 'ISA-95 / Purdue', q: 'At which level of the ISA-95 / Purdue pyramid does ERP reside?', o: ['Levels 4–5 (enterprise planning)', 'Level 0 (sensors)', 'Level 1 (PLC)', 'Level 2 (SCADA)'], a: 0, e: 'Levels 0–2 cover the shop floor, Level 3 is MES, and Levels 4–5 are ERP.' },
+        { tag: 'ISA-95 / Purdue', q: 'Which system operates at Level 3 (Manufacturing Operations Management)?', o: ['MES (Manufacturing Execution System)', 'PLC', 'Physical sensor', 'Solenoid valve'], a: 0, e: 'MES bridges enterprise planning (ERP) and shop-floor control (SCADA/PLC).' },
+        { tag: 'Sensors', q: 'Which 3 basic sensor signal categories are highlighted in the lecture?', o: ['Discrete, Analog, Digital', 'Optical, Gustatory, Acoustic', '220V, 380V, 12V only', 'ERP, MES, HMI'], a: 0, e: 'Signals are discrete (ON/OFF), analog (e.g., 4–20 mA / 0–10 V), or digital fieldbus.' },
+        { tag: 'Actuators', q: 'Which actuator type delivers the highest force in a compact envelope (for heavy presses)?', o: ['Hydraulic', 'Pneumatic', 'Piezoelectric', 'Manual'], a: 0, e: 'Hydraulics provide the highest power density and force output.' },
+        { tag: 'PLC', q: 'Which international standard defines PLC programming languages (LD, ST, FBD, SFC, IL)?', o: ['IEC 61131-3', 'ISO 9283', 'ISO/TS 15066', 'TCP/IP'], a: 0, e: 'IEC 61131-3 standardizes industrial controller programming languages.' },
+        { tag: 'PLC', q: 'What happens during a deterministic PLC scan cycle?', o: ['Read inputs → Execute logic → Update outputs', 'Print report → Reboot', 'Cloud log only', 'Cut power'], a: 0, e: 'Each scan cycles through Input Scan, Program Execution, and Output Scan.' },
+        { tag: 'Control', q: 'How does closed-loop control differ from open-loop control?', o: ['It uses feedback to measure output and correct error', 'It has no sensors', 'It is always cheaper', 'It requires no electricity'], a: 0, e: 'Closed-loop control continuously compares measured state against setpoint.' },
+        { tag: 'Logistics', q: 'How does an AMR (Autonomous Mobile Robot) differ from a classic AGV?', o: ['AMRs plan routes and avoid obstacles dynamically without magnetic tape', 'AMRs only run on rails', 'AGVs are smarter than AMRs', 'AMRs have no battery'], a: 0, e: 'AMRs rely on SLAM, LiDAR, and cameras for infrastructure-free navigation.' },
+        { tag: 'Paradox', q: 'What is the core of the Automation Paradox?', o: ['Higher automation makes rare human interventions more critical', 'Robots are always slower than humans', 'Automation increases scrap', 'AI needs no power'], a: 0, e: 'Operators lose manual practice yet must respond reliably during rare edge cases.' },
+        { tag: 'Economics', q: 'How is simple Payback Period estimated?', o: ['CAPEX / Annual savings', 'OEE × 365', 'Robot mass / speed', 'Sensor cost × count'], a: 0, e: 'Simple payback divides upfront capital expenditure by annual cost savings.' },
+        { tag: 'AI', q: 'How do AI systems differ from classical IF–THEN rule logic?', o: ['They learn patterns from data and generalize to new conditions', 'They contain no code', 'They cannot run on computers', 'They hardcode every exception manually'], a: 0, e: 'Rigid IF–THEN rules break under novel variations, whereas learned models adapt.' }
+      ]
+    },
+    {
+      id: 'l3', num: 3, color: 'cyan', icon: '🌐',
+      title: 'Industry 4.0: Digital Transformation',
+      short: 'Industry 4.0 & CPPS',
+      questions: [
+        { tag: 'CPPS', q: 'Which 3 tiers form a Cyber-Physical Production System (CPPS)?', o: ['Physical, Sensing & Edge, Cyber', 'ERP, CRM, HR', 'Steel, Plastic, Silicon', 'CAD, PDF, JPG'], a: 0, e: 'A CPPS links the physical layer, sensing/edge layer, and cyber/analytics layer.' },
+        { tag: 'Real-Time', q: 'At what frequency runs the closed-loop laser welding CPPS example?', o: ['100 Hz', '1 Hz', '0.1 Hz', '10 MHz'], a: 0, e: 'A 100 Hz loop (every 10 ms) enables real-time weld parameter correction.' },
+        { tag: 'RAMI 4.0', q: 'Which 3 axes structure the RAMI 4.0 reference architecture?', o: ['Hierarchy (ISA-95), Life Cycle (IEC 62890), 6 Architectural Layers', 'Length, Width, Height', 'Cost, Time, Quality', 'Hardware, Software, Cloud'], a: 0, e: 'RAMI 4.0 organizes systems by factory hierarchy, lifecycle (Type vs. Instance), and 6 layers.' },
+        { tag: 'RAMI 4.0', q: 'What is the difference between Type and Instance on the Life Cycle axis (IEC 62890)?', o: ['Type is the design/model; Instance is a manufactured physical unit', 'Type is a machine; Instance is a worker', 'They are identical', 'Instance exists only on paper'], a: 0, e: 'Type covers engineering specifications, while Instance tracks a specific built asset.' },
+        { tag: 'AAS', q: 'Which standard defines the Asset Administration Shell (AAS)?', o: ['IEC 63278-1:2023', 'ISO 9283', 'ISO 12100', 'IEC 61131-3'], a: 0, e: 'AAS standardizes digital asset representation under IEC 63278-1:2023.' },
+        { tag: 'AAS', q: 'Which two main parts make up an AAS (e.g., for KUKA KR-210)?', o: ['Header (URI/GUID) and Body (Submodels)', 'CPU and RAM', 'IP and MAC', 'Motor and Gearbox'], a: 0, e: 'The Header identifies the asset (URI/GUID) and the Body holds modular Submodels.' },
+        { tag: 'AAS Impact', q: 'By how much can AASX reduce equipment integration effort?', o: ['Up to 85% (-85%)', '5%', '20%', '100%'], a: 0, e: 'Standardized submodels and AASX exchanges can cut integration effort by up to 85%.' },
+        { tag: 'IIoT Stack', q: 'What latency target characterizes Edge compute in the industrial IIoT stack?', o: ['Under 5 ms (<5 ms)', '500 ms', '5 seconds', '1 minute'], a: 0, e: 'Edge processing near the cell achieves sub-5 ms responsiveness.' },
+        { tag: 'Protocols', q: 'Which standard specifies OPC UA for secure industrial interoperability?', o: ['IEC 62541', 'HTTP/1.0', 'Bluetooth 2.0', 'ISO 9001'], a: 0, e: 'OPC UA (IEC 62541) provides platform-independent transport and semantic modeling.' },
+        { tag: 'Protocols', q: 'What is the main advantage of MQTT in IIoT telemetry?', o: ['Lightweight publish/subscribe messaging for constrained networks', 'It replaces three-phase power', 'It is only for 8K video', 'It needs no broker'], a: 0, e: 'MQTT minimizes overhead for distributed sensor and telemetry streams.' },
+        { tag: 'Semantics', q: 'What problem does the VDMA 40010 dictionary address?', o: ['Eliminates shop-floor "language barriers" with shared semantic tags', 'Boosts Wi-Fi range', 'Replaces mechanical brakes', 'Encrypts user passwords'], a: 0, e: 'Shared dictionaries let multi-vendor machines exchange unambiguous data.' },
+        { tag: 'Security', q: 'Which certificates authenticate endpoints in secured OPC UA deployments?', o: ['X.509 certificates', 'MD5 hashes', 'Paper badges', 'Unsigned QR codes'], a: 0, e: 'Public-key infrastructure with X.509 certificates prevents node spoofing.' },
+        { tag: 'IIoT Impact', q: 'By how much can IIoT condition monitoring reduce unplanned downtime?', o: ['40%', '2%', '95%', '0%'], a: 0, e: 'Lecture benchmarks cite roughly a 40% reduction in unexpected breakdowns.' },
+        { tag: 'Digital Twin', q: 'How does a Digital Shadow differ from a full Digital Twin?', o: ['Shadow has one-way data flow; Twin has bidirectional closed-loop sync', 'Shadow always costs more than Twin', 'Twin uses no sensors', 'They are identical'], a: 0, e: 'Models are manual, Shadows stream one-way, and Twins synchronize bidirectionally.' },
+        { tag: 'Digital Twin', q: 'Which 4 hierarchy levels are defined for digital twins?', o: ['Component → Asset → System → Plant', 'File → Folder → Disk → Cloud', 'Bolt → Nut → Screw → Washer', 'Sensor → Wire → Switch → PC'], a: 0, e: 'Twins scale from individual Components up to full Plant models.' },
+        { tag: 'Virtual Commissioning', q: 'What benefit does Virtual Commissioning deliver?', o: ['50–70% faster launch and 0% collision risk during code testing', '5× higher hardware cost', 'Eliminates electricity needs', 'Replaces all robots with manual labor'], a: 0, e: 'Validating PLC logic and robot paths in simulation cuts ramp-up time and risk.' },
+        { tag: 'Market', q: 'What Digital Twin market figures are cited for 2026 and 2035?', o: ['$93.5B in 2026 and $421B+ in 2035', '$1B in 2026 and $5B in 2035', '$500B in 2026 and $600B in 2035', '$10B in 2026 and $12B in 2035'], a: 0, e: 'The market is projected to grow from $93.5B in 2026 to $421B+ by 2035.' },
+        { tag: 'Edge AI', q: 'What share of industrial deployments is projected to use Edge AI by 2030?', o: ['60%', '10%', '25%', '98%'], a: 0, e: 'Low-latency on-device inference is projected to reach ~60% of deployments by 2030.' },
+        { tag: 'Standards', q: 'Which standards anchor enterprise integration and batch control in RAMI 4.0?', o: ['IEC 62264 and IEC 61512', 'ISO 14001 and ISO 45001', 'USB 3.0 and HDMI', 'JPEG and PNG'], a: 0, e: 'IEC 62264 (ISA-95) and IEC 61512 (ISA-88) frame enterprise and batch layers.' },
+        { tag: 'Shift', q: 'The shift from Industry 3.0 to Industry 4.0 moves primarily from…', o: ['Isolated automation to connected cyber-physical networks and data', 'Steam to electricity', 'Electricity to steam', 'Robots to manual work'], a: 0, e: 'Industry 4.0 interconnects previously isolated automated cells.' }
+      ]
+    },
+    {
+      id: 'l4', num: 4, color: 'emerald', icon: '🤝',
+      title: 'Industry 5.0: Human-Centric & Sustainable',
+      short: 'Industry 5.0 & Cobots',
+      questions: [
+        { tag: 'Timeline', q: 'Which timeline matches Industrial Revolutions 1.0–5.0 in the lecture?', o: ['1780s / 1870s / 1970s / 2010 / 2020', '1600 / 1700 / 1800 / 1900 / 2000', '1850 / 1900 / 1950 / 1990 / 2025', '1700 / 1800 / 1900 / 2000 / 2010'], a: 0, e: '1.0 (steam, 1780s), 2.0 (electric, 1870s), 3.0 (automation, 1970s), 4.0 (2010), 5.0 (2020).' },
+        { tag: '3 Pillars', q: 'Which 3 pillars define Industry 5.0?', o: ['Human-Centricity, Sustainability, Resilience', 'Speed, Volume, Profit', 'AI, Cloud, Blockchain', 'Hardware, Software, Firmware'], a: 0, e: 'Industry 5.0 centers on human-centricity, sustainability, and resilience.' },
+        { tag: 'Talent Gap', q: 'What global manufacturing labor shortage is projected by 2030?', o: ['85 million workers', '5 million workers', '200 million workers', '500 thousand workers'], a: 0, e: 'Demographics and skills gaps point to an estimated 85M worker shortage by 2030.' },
+        { tag: 'Climate', q: 'What emissions reduction target is referenced for the EU?', o: ['55%', '10%', '25%', '100% in one year'], a: 0, e: 'EU climate policy targets a 55% emissions reduction benchmark.' },
+        { tag: 'Volatility', q: 'By what factor has supply-chain volatility increased?', o: ['3.5x', '1.1x', '10x', 'No change'], a: 0, e: 'Disruptions have driven roughly a 3.5× rise in supply-chain volatility.' },
+        { tag: 'Philosophy', q: 'How does Industry 5.0 complement Industry 4.0?', o: ['Adding human-centricity and sustainability to tech-driven connectivity', 'Banning computers', 'Banning robots', 'Purely marketing with no difference'], a: 0, e: 'Industry 5.0 pairs digital/CPPS foundations with societal and ecological goals.' },
+        { tag: 'Interaction Levels', q: 'Name the 5 human–robot interaction levels from least to most integrated:', o: ['Cell → Coexistence → Synchronised → Cooperation → Collaboration', 'Stop → Walk → Run → Fly → Jump', 'Manual → Auto → AI → Cloud → Quantum', 'None → Low → Medium → High → Max'], a: 0, e: 'Levels span guarded Cell work up to shared-workspace Collaboration.' },
+        { tag: 'ISO/TS 15066', q: 'Which specification governs collaborative robot safety?', o: ['ISO/TS 15066:2016', 'ISO 9001', 'IEC 62541', 'IEEE 754'], a: 0, e: 'ISO/TS 15066:2016 defines collaborative modes and biomechanical force/pressure limits.' },
+        { tag: 'ISO/TS 15066', q: 'How many safety modes are defined in ISO/TS 15066:2016?', o: ['4 modes', '2 modes', '6 modes', '10 modes'], a: 0, e: 'SMS, Hand Guiding (HG), Speed & Separation Monitoring (SSM), and Power & Force Limitation (PFL).' },
+        { tag: 'Safety Modes', q: 'Which mode lets an operator safely guide a cobot arm directly by hand?', o: ['Hand Guiding (HG)', 'Safety-Monitored Stop', 'Full Speed Mode', 'Emergency Cut'], a: 0, e: 'Hand Guiding allows direct physical teaching and positioning.' },
+        { tag: 'Safety Modes', q: 'Which mode limits contact force and torque during incidental human touch?', o: ['Power & Force Limitation (PFL)', 'Speed & Separation Monitoring', 'Safety-Monitored Stop', 'Cell Lock'], a: 0, e: 'PFL constrains transmitted force/pressure using joint torque or current monitoring.' },
+        { tag: 'Green Robotics', q: 'What energy savings can green robotics techniques achieve?', o: ['Up to 24%', 'Up to 2%', 'Up to 90%', '0%'], a: 0, e: 'Trajectory smoothing and regeneration can reduce energy use by around 24%.' },
+        { tag: 'Energy Efficiency', q: 'Which measures lower industrial robot power consumption?', o: ['Jerk minimization, regenerative DC bus, standby power capping', 'Increasing gearbox friction', 'Adding link mass', 'Disabling brakes'], a: 0, e: 'Smoothing jerk, sharing regenerated DC bus energy, and capping idle draw cut losses.' },
+        { tag: 'Recycling', q: 'Which vision modality aids automated demanufacturing and material sorting?', o: ['Hyperspectral vision', 'Monochrome webcam only', 'Ultrasonic whistle', 'Inductive switch'], a: 0, e: 'Hyperspectral imaging distinguishes alloys and polymers for recycling.' },
+        { tag: 'LCA', q: 'Which Life Cycle Assessment phase drives up to 85% of a robot’s carbon footprint?', o: ['Operational use', 'Scrapping', 'Shipping', 'Packaging'], a: 0, e: 'Electricity consumption during years of operation dominates lifecycle emissions.' },
+        { tag: 'Resilience', q: 'Which resilience targets are cited in the lecture?', o: ['15 min changeover, -40% footprint, 100% traceability', '2 weeks changeover, +50% footprint', '1 hr changeover, 10% traceability', 'Unchanged'], a: 0, e: 'Modular cells aim for ~15-minute changeovers and smaller floor footprints.' },
+        { tag: 'Plug-and-Produce', q: 'Which open framework is commonly used for Plug-and-Produce robotics?', o: ['ROS 2', 'Windows 95', 'HTML4', 'DirectX'], a: 0, e: 'ROS 2 supports modular, distributed nodes and rapid integration.' },
+        { tag: 'Ergonomics', q: 'By how much can industrial exoskeletons reduce lumbar strain?', o: ['Up to 50%', '5%', '95%', '10%'], a: 0, e: 'Assistive exoskeletons can cut lower-back strain roughly in half.' },
+        { tag: 'Augmentation', q: 'What is the core framing of humans in Industry 5.0?', o: ['Human augmentation rather than simple replacement', 'Removing all people from plants', 'Returning to hand forging', '16-hour shifts'], a: 0, e: 'Robots absorb heavy/repetitive tasks while humans contribute judgment and creativity.' },
+        { tag: 'Cobots', q: 'Which design feature is typical of collaborative robot hardware?', o: ['Rounded shells, lighter mass, and no sharp pinch edges', '2-ton mass with exposed gears', 'Forbidden torque sensing', 'Hydraulic-only drive'], a: 0, e: 'Cobots are engineered to minimize pinch points and impact severity.' }
+      ]
+    },
+    {
+      id: 'l5', num: 5, color: 'orange', icon: '🚧',
+      title: 'Manufacturing Robotization & Limits',
+      short: 'Robotization & Limits',
+      questions: [
+        { tag: 'Payback', q: 'What is a typical payback period for an industrial robot on 3-shift operation?', o: ['18–24 months', '10–15 years', '2 weeks', '6–8 years'], a: 0, e: 'High 3-shift utilization typically yields payback in 1.5–2 years.' },
+        { tag: 'TCO', q: 'How is Total Cost of Ownership (TCO) typically split for a robot cell?', o: ['30% arm, 35% integration & safety, 20% engineering/PLC, 15% OPEX', '90% arm, 10% everything else', '50% software, 50% power', '10% arm, 80% marketing, 10% repair'], a: 0, e: 'The manipulator itself is only ~30% of TCO; integration, safety, and controls dominate.' },
+        { tag: 'Quality', q: 'What scrap rate is achievable on well-tuned robotic lines?', o: ['< 0.01%', '5%', '2%', '0.5%'], a: 0, e: 'Repeatable process control drives defect and scrap rates below 0.01%.' },
+        { tag: 'Reliability', q: 'What MTBF figure is typical for modern industrial robots?', o: ['80,000 hours', '1,000 hours', '5,000 hours', '500,000 hours'], a: 0, e: 'An 80,000-hour MTBF supports multi-year continuous operation.' },
+        { tag: '4D Taxonomy', q: 'Which categories form the classic 4D taxonomy for robotization?', o: ['Dull, Dangerous, Dirty, Delicate', 'Dark, Deep, Dry, Fast', 'Data, Design, Deploy, Debug', 'Direct, Dynamic, Digital, Dual'], a: 0, e: 'Robots excel at dull, dangerous, dirty, and delicate tasks.' },
+        { tag: 'Throughput', q: 'What pick rate (picks/min) can high-speed robots reach vs. ~25 for humans?', o: ['150 picks/min', '30 picks/min', '10 picks/min', '5000 picks/min'], a: 0, e: 'High-speed pick-and-place robots reach ~150 picks/min.' },
+        { tag: 'Foundry', q: 'What capabilities characterize specialized foundry robots?', o: ['Heat up to 1,200°C, IP67/IP69K sealing, 300+ kg payloads', 'Room temperature +20°C only', '5 kg max with zero dust', 'Underwater-only duty'], a: 0, e: 'Foundry variants add thermal shielding and harsh-washdown protection.' },
+        { tag: 'Semiconductors', q: 'What hardware handles delicate silicon wafer transfer?', o: ['Vacuum grippers and 6-axis force/torque sensors', 'Steel vises', 'Pneumatic hammers', 'Magnetic cranes'], a: 0, e: 'Wafers are brittle and contamination-sensitive, requiring vacuum and F/T control.' },
+        { tag: 'Aerospace', q: 'What tolerance is typical when drilling 50,000+ fuselage holes?', o: ['±0.05 mm', '±5 mm', '±2 cm', '±0.5 mm'], a: 0, e: 'Aerospace drilling demands tight positional tolerances around ±0.05 mm.' },
+        { tag: 'Hard vs Flexible', q: 'Compare throughput (parts/min) of hard automation vs. flexible robotics:', o: ['Hard: >500 parts/min, Flexible: 20–120 parts/min', 'Hard: 10, Flexible: 1000', 'Both always 100', 'Hard is always slower'], a: 0, e: 'Hard automation wins on sheer speed (e.g., canning >1,200/min), while robots add flexibility.' },
+        { tag: 'Service Life', q: 'What service life and residual value profile is cited for industrial robots?', o: ['15 years (3–4 auto cycles), ~40% residual value', '1 year, 0% value', '50 years, 100% value', '3 years, 5% value'], a: 0, e: 'Robots often outlast multiple vehicle generations and retain resale value.' },
+        { tag: 'Automotive', q: 'Roughly what share of automotive body-in-white spot welding is robotized?', o: ['98% (400–800 robots, ~3,500 spots, 60s cycle)', '25% (10 robots)', '50% (50 robots)', '100% with 10-hour cycle'], a: 0, e: 'Body shops are the textbook example of high-density robotic automation.' },
+        { tag: 'Beverage Lines', q: 'What speed can dedicated canning/bottling hard automation reach?', o: ['>1,200 cans/min', '50 cans/min', '120 cans/min', '5 cans/min'], a: 0, e: 'Dedicated high-speed lines surpass 1,200 containers per minute.' },
+        { tag: 'Lights-Out', q: 'What does "CNC lights-out manufacturing" mean?', o: ['Unattended overnight machining without operators or lighting', 'Manufacturing lightbulbs', 'Running without electricity', 'Emergency shutdown'], a: 0, e: 'Robot machine tending enables autonomous night shifts.' },
+        { tag: '95% Wall', q: 'What is the "95% Automation Wall"?', o: ['The final 5% of edge cases can consume up to 50% of total budget', 'Robots fail after 95%', 'Law forbids >95% automation', 'The first 5% costs 99%'], a: 0, e: 'Diminishing returns make automating unpredictable exceptions disproportionately costly.' },
+        { tag: 'Payload', q: 'What payload class do heavy industrial manipulators reach?', o: ['500+ kg', '5 kg max', '15 kg max', '50 kg max'], a: 0, e: 'Heavy palletizers and automotive robots handle 500+ kg payloads.' },
+        { tag: 'Sweet Spot', q: 'In Volume vs. Variety, where is the sweet spot for flexible robots?', o: ['Mid-volume, mid-variety production', 'One-off fine art', 'Ultra-high-volume nails', 'Independent of volume'], a: 0, e: 'Flexible robots shine between commodity hard lines and pure manual work.' },
+        { tag: 'Bin Picking', q: 'Which technologies enable random bin picking?', o: ['3D Vision + manipulator/AMR pose estimation', 'Limit switch only', 'Mechanical spring', 'IR remote'], a: 0, e: '3D vision resolves part pose in clutter for collision-free grasping.' },
+        { tag: 'Budgeting Pitfall', q: 'Why is budgeting solely from bare-arm price a common mistake?', o: ['Grippers, guarding, sensors, PLC, and integration make up ~70% of TCO', 'Arms are always free', 'Taxes are 90%', 'Robots need no power'], a: 0, e: 'Ignoring integration and safety underestimates real project cost.' },
+        { tag: 'Limits', q: 'Where do humans still retain an advantage over robots?', o: ['Unstructured environments, limp/deformable items, and improvisation', '3,500 identical welds', '150 picks/min sorting', '1,200°C furnaces'], a: 0, e: 'Dexterous adaptation to frequent exceptions remains challenging for robots.' }
+      ]
+    },
+    {
+      id: 'l6', num: 6, color: 'cyan', icon: '🦾',
+      title: 'Robotic Systems: Concepts & Architectures',
+      short: 'Classification & Kinematics',
+      questions: [
+        { tag: 'ISO 8373:2021', q: 'Which standard defines a robot as programmable along 2+ axes?', o: ['ISO 8373:2021', 'ISO 9283', 'ISO 12100', 'IEC 62541'], a: 0, e: 'ISO 8373:2021 provides core robotics terminology and definitions.' },
+        { tag: 'Industrial Robot', q: 'At minimum, how many programmable axes define an industrial robot?', o: ['3 or more axes (3+ axes)', '1 axis', '2 axes', '10 axes'], a: 0, e: 'Industrial manipulators require at least 3 programmable axes.' },
+        { tag: 'World Robotics 2024', q: 'Which application leads industrial robot installations (World Robotics 2024)?', o: ['Handling — 52%', 'Welding — 17%', 'Assembling — 9%', 'Painting — 40%'], a: 0, e: 'Handling leads at 52%, followed by welding (17%) and assembling (9%).' },
+        { tag: 'World Robotics 2024', q: 'Which two industries lead industrial robot adoption?', o: ['Automotive (25%) and Electronics (23%)', 'Agriculture (60%)', 'Textiles (45%)', 'Tourism (30%)'], a: 0, e: 'Automotive (25%) and electronics (23%) account for nearly half of installations.' },
+        { tag: 'World Robotics 2024', q: 'Which country leads industrial robot installations with ~51% share?', o: ['China (51%)', 'Japan (9%)', 'USA (7%)', 'South Korea (6%)'], a: 0, e: 'China leads globally (~51%), ahead of Japan, the USA, South Korea, and Germany.' },
+        { tag: 'Service Robots', q: 'Which domain dominates professional service robots?', o: ['Transport & logistics — 64%', 'Hospitality — 18%', 'Medical — 7%', 'Agriculture — 55%'], a: 0, e: 'Logistics/transport robots represent 64% of professional service deployments.' },
+        { tag: 'Service Robots', q: 'Which countries lead in service robot manufacturers?', o: ['USA (218), China (106), Germany (85)', 'Japan (500), France (200)', 'Brazil (150), Canada (120)', 'Italy (300), Spain (200)'], a: 0, e: 'The US leads in supplier count (218), with Europe representing 44% overall.' },
+        { tag: 'Kinematics', q: 'Which kinematics has 3 prismatic joints (3P)?', o: ['Cartesian (gantry)', 'SCARA', 'Articulated', 'Delta'], a: 0, e: 'Cartesian robots move along X, Y, Z axes with a box-shaped workspace.' },
+        { tag: 'Kinematics', q: 'Which architecture matches 1R + 2P?', o: ['Cylindrical', 'SCARA', 'Cartesian', 'Articulated'], a: 0, e: 'One revolute base joint plus two prismatic axes form a hollow cylinder.' },
+        { tag: 'Kinematics', q: 'Which architecture is 2R + 1P with high vertical stiffness?', o: ['SCARA', 'Delta', 'Cartesian', 'Cylindrical'], a: 0, e: 'SCARA excels at fast horizontal-plane assembly with rigid Z motion.' },
+        { tag: 'Kinematics', q: 'Which robot uses 3 or more serial revolute joints (3R+)?', o: ['Articulated', 'Cartesian', 'Cylindrical', 'SCARA'], a: 0, e: '6-axis articulated arms offer versatile multi-lobed spherical workspaces.' },
+        { tag: 'Kinematics', q: 'Which structure characterizes a high-speed Delta robot?', o: ['3 parallel kinematic chains', '1 vertical rail', '6 serial motors on the arm', 'Hydraulic piston'], a: 0, e: 'Parallel linkages keep heavy motors stationary on the base to cut inertia.' },
+        { tag: 'Workspace', q: 'What workspace shape is typical of a Delta robot?', o: ['Inverted dome', 'Box', 'Hollow cylinder', 'Flat square'], a: 0, e: 'Delta workspaces resemble an inverted dome/truncated sphere.' },
+        { tag: 'Workspace', q: 'What workspace shape is typical of a Cartesian (3P) robot?', o: ['Box (parallelepiped)', 'Sphere', 'Hollow cylinder', 'Cone'], a: 0, e: 'Linear X, Y, Z travel creates a rectangular box envelope.' },
+        { tag: 'Joints', q: 'How do Revolute (R) and Prismatic (P) joints differ?', o: ['R rotates about an axis; P translates linearly along an axis', 'P rotates; R translates', 'Both only rotate', 'R is only for Delta'], a: 0, e: 'Manipulators combine R and P pairs to achieve required degrees of freedom.' },
+        { tag: 'TCP', q: 'What does TCP stand for in robotics?', o: ['Tool Center Point', 'Transmission Control Protocol', 'Total Cost of Production', 'Torque Calibration Point'], a: 0, e: 'TCP defines the working point of the end-effector relative to the flange.' },
+        { tag: 'Frames', q: 'How are flange frame {F} and tool frame {T} related?', o: ['By a rigid offset (translation and rotation of TCP)', 'They cannot be changed', '{T} sits on the floor', 'They are unrelated'], a: 0, e: 'Controllers transform {T} relative to {F} to position the tool tip accurately.' },
+        { tag: 'Selection', q: 'Which robot best fits high-speed on-the-fly candy packing?', o: ['Delta (ultra-high speed, light payload)', '500 kg articulated arm', 'Cylindrical arm', 'Tracked excavator'], a: 0, e: 'Delta robots lead in rapid pick-and-place of lightweight items.' },
+        { tag: 'Selection', q: 'Which robot fits vertical PCB component insertion in the XY plane?', o: ['SCARA', 'Delta', '10-ton gantry crane', 'Tracked rover'], a: 0, e: 'SCARA pairs fast XY positioning with vertical Z compliance/stiffness.' },
+        { tag: 'AGV vs AMR', q: 'Why are AMRs gaining share over legacy AGVs in warehouses?', o: ['Flexible navigation without re-laying guide tracks', 'AMRs need no charging', 'AGVs are banned by ISO', 'AMRs fly'], a: 0, e: 'AMRs adapt more easily to changing layouts and obstacles.' }
+      ]
+    },
+    {
+      id: 'l7', num: 7, color: 'orange', icon: '🧩',
+      title: 'Structure & Fundamental Components',
+      short: 'Components & Mechatronics',
+      questions: [
+        { tag: 'Subsystems', q: 'What is the functional stack of an industrial robot?', o: ['Links & Joints → Actuators → Gearboxes → Controller → Gripper', 'Motor and cable only', 'ERP → Excel → Printer', 'Battery → Wheel → Chair'], a: 0, e: 'Structural links, actuators, reducers, controllers, and grippers operate as one stack.' },
+        { tag: 'Materials', q: 'Which material is used in ultra-fast Delta arms with >10g accelerations?', o: ['Carbon composites', 'Cast iron', 'Lead', 'Concrete'], a: 0, e: 'Carbon composites combine high stiffness with minimal mass and inertia.' },
+        { tag: 'Materials', q: 'Where is ductile cast iron typically used?', o: ['Heavy bases and structural castings for vibration damping and stiffness', 'Soft grippers', 'Optical encoders', 'Signal cables'], a: 0, e: 'Cast iron dampens vibrations well; aluminum lightens moving links.' },
+        { tag: '6-DOF Stack', q: 'Which joints form the positioning subsystem in a 6-axis arm?', o: ['J1–J3 (Base, Shoulder, Elbow)', 'Tool twist only', 'Gripper jaws only', 'Sensor power bus'], a: 0, e: 'J1–J3 place the wrist at the target position in space.' },
+        { tag: '6-DOF Stack', q: 'Which joints form the orientation subsystem (wrist)?', o: ['J4–J6 (Roll, Pitch, Twist)', 'Floor wheels', 'Motor cooling fans', 'Backup battery'], a: 0, e: 'The spherical wrist J4–J6 sets end-effector orientation.' },
+        { tag: 'Gearboxes', q: 'Which gearboxes typically drive heavy base axes J1–J3?', o: ['Cycloidal / RV reducers', 'Automotive timing belts', 'Plastic spur gears', 'No gearbox'], a: 0, e: 'Cycloidal/RV reducers handle high shock torques on J1–J3.' },
+        { tag: 'Gearboxes', q: 'Which compact zero-backlash reducers are common on wrist axes J4–J6?', o: ['Harmonic Drive (Strain Wave)', 'Massive worm gears', 'Roller chains', 'Fluid couplings'], a: 0, e: 'Strain-wave gearboxes offer compact packaging, high ratios, and low backlash.' },
+        { tag: 'Harmonic Drive', q: 'Which 3 elements form a Harmonic Drive?', o: ['Circular Spline, Wave Generator, Flexspline', 'Rotor, Stator, Brush', 'Piston, Valve, Cylinder', 'Lens, Sensor, LED'], a: 0, e: 'A rigid circular spline, elliptical wave generator, and flexible spline.' },
+        { tag: 'Joint Module', q: 'Which 5 components are integrated into modern mechatronic robot joints?', o: ['PMSM Actuator, Speed Reducer, Dual Encoders, Safety Brake, Cross-roller Bearings', 'Battery, screen, keyboard, mouse, speaker', 'Shaft and nut only', 'Spring, magnet, LED, relay, wire'], a: 0, e: 'Integrated joint modules combine motor, reducer, encoders, fail-safe brake, and bearings.' },
+        { tag: 'Actuators', q: 'Which motor type is standard in precision industrial robots?', o: ['PMSM / BLDC (brushless synchronous)', 'Brushed DC motors', 'Steam engines', 'Open-loop steppers'], a: 0, e: 'PMSM/BLDC drives provide high efficiency, torque density, and dynamic control.' },
+        { tag: 'Brakes', q: 'Why does every joint include a Safety Holding Brake?', o: ['To prevent gravity drop when power is lost', 'To boost speed by 50%', 'To cool the encoder', 'To replace the gearbox'], a: 0, e: 'Spring-applied, electrically released brakes fail safe on power loss.' },
+        { tag: 'Bearings', q: 'Which bearings support combined radial and moment loads in joints?', o: ['Cross-roller / angular contact bearings', 'Plain bushings', 'Plastic washers', 'O-rings'], a: 0, e: 'Cross-roller and angular contact bearings maintain joint rigidity.' },
+        { tag: 'Sensors', q: 'Why use Dual Absolute Multi-turn Encoders in joints?', o: ['Preserve position without homing and verify backlash/safety', 'Play audio', 'Save copper wire', 'Measure room humidity'], a: 0, e: 'Dual absolute encoders improve safety monitoring and calibration accuracy.' },
+        { tag: 'Sensors', q: 'Which sensor measures contact forces and torques across all axes?', o: ['6-Axis Force/Torque sensor', 'Thermometer', 'Smoke detector', 'Endoscope'], a: 0, e: '6-axis F/T sensors measure Fx, Fy, Fz and Mx, My, Mz.' },
+        { tag: 'Controller', q: 'At what typical rate does a real-time robot motion controller run?', o: ['1 kHz (every 1 ms)', '1 Hz', '10 Hz', '100 MHz'], a: 0, e: '1 kHz interpolation supports smooth IK and S-curve trajectory updates.' },
+        { tag: 'Trajectories', q: 'Why use S-curve velocity profiles instead of rectangular steps?', o: ['To limit jerk, reduce vibration, and extend gearbox life', 'To slow the factory', 'To raise acoustic noise', 'To waste current'], a: 0, e: 'Bounded jerk reduces structural excitation and mechanical wear.' },
+        { tag: 'Grippers', q: 'Which gripper suits fragile or irregular items (fruit, pastries)?', o: ['Soft Polymer gripper', 'Steel vise', 'Electromagnet', 'Welding torch'], a: 0, e: 'Compliant polymer fingers conform to delicate shapes without crushing.' },
+        { tag: 'Grippers', q: 'Which gripper fits flat, non-porous glass sheets or cartons?', o: ['Vacuum gripper', 'Hook', 'Tweezers', 'Fork'], a: 0, e: 'Vacuum suction cups grip smooth panels quickly and cleanly.' },
+        { tag: 'Triad', q: 'Which 3 disciplines form the Mechatronic Triad?', o: ['Mechanical, Electrical, Information', 'Finance, Law, HR', 'Physics, Chemistry, Biology', 'CAD, PDF, Word'], a: 0, e: 'Mechatronics unites mechanical engineering, electronics, and control/IT.' },
+        { tag: 'Closed-Loop', q: 'Which sequence links stages 01–05 in the closed-loop motion cycle?', o: ['Perception → IK → Actuation → Feedback → Grasp', 'Buy → Sell → Repair', 'Stop → Pause → Reset', '24V power only'], a: 0, e: 'Controllers continuously compare commanded poses with encoder feedback.' }
+      ]
+    }
+  ];
+
+  /* =====================================================================
+     4. STATE & HELPERS
+     ===================================================================== */
+  var progress = loadProgress();
+  var gameMode = 'game'; // 'game' | 'practice'
+  var currentLectureId = null;
+  var currentQuestions = [];
+  var qIndex = 0;
+  var hearts = 3;
+  var streak = 0;
+  var maxRunStreak = 0;
+  var runXp = 0;
+  var correctCount = 0;
+  var mistakes = [];
+  var answered = false;
+  var timerId = null;
+  var timeLeft = 25;
+  var QUESTION_TIME = 25;
+  var modalConfirmFn = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function getRank(xp) {
+    if (xp >= 4000) return '👑 Grandmaster RSE';
+    if (xp >= 2500) return '⚡ Systems Architect';
+    if (xp >= 1500) return '🦾 Lead Roboticist';
+    if (xp >= 700) return '⚙️ Automation Engineer';
+    if (xp >= 250) return '🔧 Lab Trainee';
+    return '🌱 Novice';
+  }
+
+  function getMultiplier() {
+    if (streak >= 8) return 3;
+    if (streak >= 4) return 2;
+    if (streak >= 2) return 1.5;
+    return 1;
+  }
+
+  function showScreen(name) {
+    byId('screen-home').classList.toggle('hidden', name !== 'home');
+    byId('screen-quiz').classList.toggle('hidden', name !== 'quiz');
+    byId('screen-results').classList.toggle('hidden', name !== 'results');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function updateHud() {
+    byId('hud-xp').textContent = progress.totalXp;
+    byId('stat-xp').textContent = progress.totalXp;
+    byId('stat-best-streak').textContent = progress.bestStreak;
+    byId('hud-rank').textContent = getRank(progress.totalXp);
+    var done = 0;
+    for (var i = 0; i < LECTURES.length; i++) {
+      var s = progress.lectures[LECTURES[i].id];
+      if (s && s.bestPct >= 60) done++;
+    }
+    byId('stat-done').textContent = done + '/7';
+  }
+
+  function renderHome() {
+    updateHud();
+    var grid = byId('lecture-grid');
+    grid.innerHTML = '';
+
+    LECTURES.forEach(function(lec) {
+      var stat = progress.lectures[lec.id] || { bestPct: 0 };
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lec-card ' + lec.color;
+      btn.innerHTML =
+        '<div>' +
+          '<div class="lec-top">' +
+            '<span class="lec-tag">LECTURE ' + lec.num + '</span>' +
+            '<span class="lec-emoji">' + lec.icon + '</span>' +
+          '</div>' +
+          '<div class="lec-title">' + lec.title + '</div>' +
+          '<div class="lec-sub">' + lec.short + ' • ' + lec.questions.length + ' Qs</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="prog-row"><span>Best</span><span>' + stat.bestPct + '%</span></div>' +
+          '<div class="prog-track"><div class="prog-fill" style="width:' + stat.bestPct + '%"></div></div>' +
+        '</div>';
+      btn.addEventListener('click', function() {
+        sfxTap();
+        startQuiz(lec.id);
+      });
+      grid.appendChild(btn);
+    });
+
+    var bossStat = progress.lectures['boss'] || { bestPct: 0 };
+    var bossBtn = document.createElement('button');
+    bossBtn.type = 'button';
+    bossBtn.className = 'boss-card';
+    bossBtn.innerHTML =
+      '<div>' +
+        '<div class="lec-tag" style="background:rgba(249,115,22,0.25); color:#fed7aa; display:inline-block;">🔥 BOSS BATTLE</div>' +
+        '<div class="lec-title" style="font-size:19px; margin-top:6px;">Mixed Exam (7 Lectures)</div>' +
+        '<div class="lec-sub" style="color:#e2e8f0;">25 random questions across the course • Best: ' + bossStat.bestPct + '%</div>' +
+      '</div>' +
+      '<div class="boss-cta">Start Battle →</div>';
+    bossBtn.addEventListener('click', function() {
+      sfxTap();
+      startQuiz('boss');
+    });
+    grid.appendChild(bossBtn);
+  }
+
+  /* =====================================================================
+     5. QUIZ FLOW
+     ===================================================================== */
+  function stopTimer() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    var row = byId('timer-row');
+    if (gameMode === 'practice') {
+      row.classList.add('hidden');
+      return;
+    }
+    row.classList.remove('hidden');
+    timeLeft = QUESTION_TIME;
+    updateTimerUi();
+
+    timerId = setInterval(function() {
+      timeLeft -= 0.25;
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        updateTimerUi();
+        stopTimer();
+        if (!answered) {
+          selectAnswer(null, false, currentQuestions[qIndex], true);
+        }
+      } else {
+        updateTimerUi();
+      }
+    }, 250);
+  }
+
+  function updateTimerUi() {
+    var pct = Math.max(0, (timeLeft / QUESTION_TIME) * 100);
+    var fill = byId('timer-fill');
+    var txt = byId('timer-txt');
+    fill.style.width = pct + '%';
+    txt.textContent = Math.ceil(timeLeft) + 's';
+    var danger = timeLeft <= 6;
+    fill.classList.toggle('danger', danger);
+    txt.classList.toggle('danger', danger);
+  }
+
+  function renderHearts() {
+    var el = byId('quiz-hearts');
+    if (gameMode === 'practice') {
+      el.textContent = '∞ Practice';
+      el.style.color = '#6ee7b7';
+      return;
+    }
+    el.style.color = '';
+    var s = '';
+    for (var i = 0; i < 3; i++) {
+      s += i < hearts ? '❤️' : '🖤';
+    }
+    el.textContent = s;
+  }
+
+  function startQuiz(lectureId) {
+    currentLectureId = lectureId;
+    if (lectureId === 'boss') {
+      var all = [];
+      LECTURES.forEach(function(l) {
+        l.questions.forEach(function(q) {
+          all.push({ tag: q.tag, q: q.q, o: q.o, a: q.a, e: q.e, lecNum: l.num });
+        });
+      });
+      currentQuestions = shuffle(all).slice(0, 25);
+      byId('quiz-lec-title').textContent = '🔥 Boss Battle';
+    } else {
+      var lec = null;
+      for (var i = 0; i < LECTURES.length; i++) {
+        if (LECTURES[i].id === lectureId) lec = LECTURES[i];
+      }
+      currentQuestions = shuffle(lec.questions.map(function(q) {
+        return { tag: q.tag, q: q.q, o: q.o, a: q.a, e: q.e, lecNum: lec.num };
+      }));
+      byId('quiz-lec-title').textContent = 'L' + lec.num + ': ' + lec.short;
+    }
+
+    qIndex = 0;
+    hearts = 3;
+    streak = 0;
+    maxRunStreak = 0;
+    runXp = 0;
+    correctCount = 0;
+    mistakes = [];
+
+    showScreen('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    var q = currentQuestions[qIndex];
+    var total = currentQuestions.length;
+
+    byId('quiz-counter').textContent = (qIndex + 1) + ' / ' + total;
+    byId('quiz-progress').style.width = (((qIndex + 1) / total) * 100) + '%';
+    byId('quiz-streak').textContent = streak;
+    byId('quiz-mult').textContent = 'x' + getMultiplier();
+    byId('quiz-xp').textContent = runXp;
+    renderHearts();
+
+    byId('q-topic').textContent = 'L' + q.lecNum + ' • ' + q.tag;
+    byId('q-text').textContent = q.q;
+    byId('feedback-box').classList.add('hidden');
+
+    var opts = q.o.map(function(text, idx) {
+      return { text: text, isCorrect: idx === q.a };
+    });
+    opts = shuffle(opts);
+
+    var list = byId('options-list');
+    list.innerHTML = '';
+    var keys = ['A', 'B', 'C', 'D'];
+
+    opts.forEach(function(opt, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.dataset.correct = opt.isCorrect ? '1' : '0';
+      btn.innerHTML =
+        '<span class="opt-key">' + keys[idx] + '</span>' +
+        '<span class="opt-label">' + opt.text + '</span>';
+      btn.addEventListener('click', function() {
+        selectAnswer(btn, opt.isCorrect, q, false);
+      });
+      list.appendChild(btn);
+    });
+
+    startTimer();
+  }
+
+  function selectAnswer(clickedBtn, isCorrect, q, isTimeout) {
+    if (answered) return;
+    answered = true;
+    stopTimer();
+
+    var btns = byId('options-list').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.disabled = true;
+      if (b.dataset.correct === '1') {
+        b.classList.add('correct');
+      } else if (b === clickedBtn && !isCorrect) {
+        b.classList.add('wrong');
+      } else {
+        b.classList.add('dimmed');
+      }
+    }
+
+    var fb = byId('feedback-box');
+    var fbHead = byId('fb-head');
+    var fbTitle = byId('fb-title');
+    var fbXp = byId('fb-xp');
+    var fbExp = byId('fb-exp');
+
+    fb.classList.remove('hidden', 'ok', 'bad');
+    fbHead.classList.remove('ok', 'bad');
+
+    if (isCorrect) {
+      sfxOk();
+      correctCount++;
+      streak++;
+      if (streak > maxRunStreak) maxRunStreak = streak;
+      var base = currentLectureId === 'boss' ? 30 : 20;
+      var earned = Math.round(base * getMultiplier());
+      runXp += earned;
+
+      fb.classList.add('ok');
+      fbHead.classList.add('ok');
+      fbTitle.textContent = '✓ Correct!';
+      fbXp.textContent = '+' + earned + ' XP';
+    } else {
+      sfxBad();
+      streak = 0;
+      if (gameMode === 'game') {
+        hearts = Math.max(0, hearts - 1);
+      }
+      mistakes.push({
+        lecNum: q.lecNum,
+        q: q.q,
+        correct: q.o[q.a],
+        exp: q.e
+      });
+
+      fb.classList.add('bad');
+      fbHead.classList.add('bad');
+      fbTitle.textContent = isTimeout ? '⏱ Time Up!' : '✕ Incorrect';
+      fbXp.textContent = gameMode === 'practice' ? 'Practice' : '-1 ❤️';
+    }
+
+    fbExp.textContent = q.e;
+    byId('quiz-streak').textContent = streak;
+    byId('quiz-mult').textContent = 'x' + getMultiplier();
+    byId('quiz-xp').textContent = runXp;
+    renderHearts();
+
+    var nextBtn = byId('btn-next');
+    if (gameMode === 'game' && hearts <= 0) {
+      nextBtn.textContent = 'View Results →';
+    } else if (qIndex + 1 >= currentQuestions.length) {
+      nextBtn.textContent = 'Finish Quiz →';
+    } else {
+      nextBtn.textContent = 'Next Question →';
+    }
+  }
+
+  function nextQuestion() {
+    sfxTap();
+    if (gameMode === 'game' && hearts <= 0) {
+      finishQuiz(true);
+      return;
+    }
+    qIndex++;
+    if (qIndex >= currentQuestions.length) {
+      finishQuiz(false);
+    } else {
+      renderQuestion();
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+  }
+
+  function finishQuiz(gameOver) {
+    stopTimer();
+    sfxDone();
+
+    var total = currentQuestions.length;
+    var pct = Math.round((correctCount / total) * 100);
+
+    progress.totalXp += runXp;
+    if (maxRunStreak > progress.bestStreak) progress.bestStreak = maxRunStreak;
+    var prev = progress.lectures[currentLectureId] || { bestPct: 0 };
+    progress.lectures[currentLectureId] = {
+      bestPct: Math.max(prev.bestPct || 0, pct)
+    };
+    saveProgress();
+    updateHud();
+
+    showScreen('results');
+
+    byId('res-emoji').textContent = gameOver ? '💔' : (pct >= 85 ? '🏆' : (pct >= 60 ? '🎯' : '📘'));
+    byId('res-title').textContent = gameOver ? 'Out of Lives!' : (pct >= 85 ? 'Outstanding!' : (pct >= 60 ? 'Solid Work!' : 'Keep Practicing'));
+    byId('res-sub').textContent = currentLectureId === 'boss' ? 'Boss Battle — All 7 Lectures' : 'Lecture ' + currentLectureId.replace('l', '');
+
+    byId('res-acc').textContent = pct + '%';
+    byId('res-correct').textContent = correctCount + '/' + total;
+    byId('res-xp').textContent = '+' + runXp;
+    byId('res-streak').textContent = maxRunStreak;
+
+    var mCard = byId('mistakes-card');
+    var mList = byId('mistakes-list');
+    if (mistakes.length > 0) {
+      mCard.classList.remove('hidden');
+      byId('mistakes-count').textContent = mistakes.length;
+      mList.innerHTML = '';
+      mistakes.forEach(function(m) {
+        var div = document.createElement('div');
+        div.className = 'mistake-item';
+        div.innerHTML =
+          '<div class="mistake-q">L' + m.lecNum + ': ' + m.q + '</div>' +
+          '<div class="mistake-a">✓ ' + m.correct + '</div>' +
+          '<div class="mistake-e">' + m.exp + '</div>';
+        mList.appendChild(div);
+      });
+    } else {
+      mCard.classList.add('hidden');
+    }
+  }
+
+  /* =====================================================================
+     6. MODAL
+     ===================================================================== */
+  function openModal(title, body, onConfirm) {
+    byId('modal-title').textContent = title;
+    byId('modal-body').textContent = body;
+    modalConfirmFn = onConfirm;
+    byId('modal-backdrop').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    byId('modal-backdrop').classList.add('hidden');
+    modalConfirmFn = null;
+  }
+
+  /* =====================================================================
+     7. INIT EVENT LISTENERS
+     ===================================================================== */
+  document.addEventListener('DOMContentLoaded', function() {
+    byId('btn-brand').addEventListener('click', function() {
+      stopTimer();
+      showScreen('home');
+      renderHome();
+    });
+
+    byId('btn-sound').addEventListener('click', function() {
+      soundEnabled = !soundEnabled;
+      byId('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) sfxTap();
+    });
+
+    byId('mode-game').addEventListener('click', function() {
+      gameMode = 'game';
+      byId('mode-game').classList.add('active');
+      byId('mode-practice').classList.remove('active');
+      sfxTap();
+    });
+
+    byId('mode-practice').addEventListener('click', function() {
+      gameMode = 'practice';
+      byId('mode-practice').classList.add('active');
+      byId('mode-game').classList.remove('active');
+      sfxTap();
+    });
+
+    byId('btn-reset').addEventListener('click', function() {
+      openModal('Reset Progress?', 'All XP, combo records, and lecture scores will be cleared.', function() {
+        memoryProgress = { totalXp: 0, bestStreak: 0, lectures: {} };
+        progress = memoryProgress;
+        saveProgress();
+        renderHome();
+      });
+    });
+
+    byId('btn-quiz-back').addEventListener('click', function() {
+      openModal('Return to Menu?', 'Your current run will not be saved.', function() {
+        stopTimer();
+        showScreen('home');
+        renderHome();
+      });
+    });
+
+    byId('btn-next').addEventListener('click', nextQuestion);
+
+    byId('btn-retry').addEventListener('click', function() {
+      sfxTap();
+      startQuiz(currentLectureId);
+    });
+
+    byId('btn-home').addEventListener('click', function() {
+      sfxTap();
+      showScreen('home');
+      renderHome();
+    });
+
+    byId('modal-cancel').addEventListener('click', closeModal);
+    byId('modal-confirm').addEventListener('click', function() {
+      var fn = modalConfirmFn;
+      closeModal();
+      if (typeof fn === 'function') fn();
+    });
+
+    renderHome();
+  });
+})();
+</script>
+</body>
+</html>
