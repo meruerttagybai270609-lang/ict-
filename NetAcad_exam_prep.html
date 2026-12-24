@@ -1,0 +1,870 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NetAcad — Подготовка (только вопросы с одним ответом)</title><style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-bg: #ecfdf5;
+    --success-border: #86efac;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --safe-l: env(safe-area-inset-left, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c2e;
+    --surface-2: #1a263d;
+    --border: #253452;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.14);
+    --success-border: #166534;
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.14);
+    --danger-border: #991b1b;
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.14);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    touch-action: manipulation;
+  }
+
+  .app-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--safe-t);
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px calc(12px + var(--safe-r)) 8px calc(12px + var(--safe-l));
+  }
+
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-stat {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .mini-stat .dot-ok { color: var(--success); }
+
+  /* ===== GENERIC BUTTONS ===== */
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-icon {
+    padding: 6px 9px;
+    font-size: 0.92rem;
+    min-width: 34px;
+    height: 34px;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  .btn-danger {
+    color: var(--danger);
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+  }
+
+  .top-progress {
+    height: 3px;
+    background: var(--border);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .top-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    flex: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 12px calc(12px + var(--safe-r)) calc(84px + var(--safe-b)) calc(12px + var(--safe-l));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop-strip {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .pill.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* ===== QUESTION CARD (PORTRAIT & DESKTOP) ===== */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .q-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .badge.applied {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .badge.num {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .star-btn {
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    border-radius: 999px;
+  }
+
+  .star-btn.starred {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+    color: var(--warn);
+  }
+
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 12px 13px;
+    min-height: 50px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.35;
+    gap: 10px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .opt-key {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.selected .opt-key {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .opt-btn.correct {
+    border-color: var(--success-border);
+    background: var(--success-bg);
+  }
+  .opt-btn.correct .opt-key {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  .opt-btn.wrong {
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+  }
+  .opt-btn.wrong .opt-key {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  .opt-btn:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  .feedback {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    display: none;
+  }
+
+  .feedback.ok {
+    display: block;
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid var(--success-border);
+  }
+
+  .feedback.err {
+    display: block;
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger-border);
+  }
+
+  .inline-nav {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px calc(12px + var(--safe-r)) calc(10px + var(--safe-b)) calc(12px + var(--safe-l));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .bottom-bar button {
+    min-height: 42px;
+    padding: 8px 16px;
+  }
+
+  .bottom-center {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .kbd-hint {
+    display: none;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  kbd {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-family: monospace;
+    font-size: 0.76rem;
+  }
+
+  /* ===== EXAM & BROWSE PANELS ===== */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  select, input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+
+  select:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .timer-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .timer-pill.low {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: var(--danger-border);
+  }
+
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .review-item.is-wrong { border-left: 4px solid var(--danger); }
+  .review-item.is-right { border-left: 4px solid var(--success); }
+
+  .review-q {
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-bottom: 8px;
+  }
+
+  .review-opt {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 4px;
+    color: var(--muted);
+  }
+
+  .review-opt.ans-correct {
+    background: var(--success-bg);
+    color: var(--success);
+    font-weight: 700;
+  }
+
+  .review-opt.ans-wrong {
+    background: var(--danger-bg);
+    color: var(--danger);
+    text-decoration: line-through;
+  }
+
+  .score-big {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+  }
+
+  /* ===== MODALS / SHEETS ===== */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.62);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .modal-bg.open {
+    display: flex;
+  }
+
+  .sheet {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    width: 100%;
+    max-width: 680px;
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
+    padding-bottom: var(--safe-b);
+  }
+
+  .sheet-head {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sheet-body {
+    padding: 14px 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .stat-box .lbl { font-size: 0.72rem; color: var(--muted); }
+  .stat-box .val { font-size: 1.1rem; font-weight: 800; }
+  .stat-box .val.g { color: var(--success); }
+  .stat-box .val.r { color: var(--danger); }
+  .stat-box .val.a { color: var(--warn); }
+
+  .toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toggle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .toggle-item input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 6px;
+  }
+
+  .nav-cell {
+    padding: 8px 4px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+    background: var(--surface-2);
+  }
+
+  .nav-cell.current { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .nav-cell.ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+  .nav-cell.err { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+  .nav-cell.sel { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+  .hidden { display: none !important; }
+
+  /* ===== DESKTOP (>= 768px and tall enough) ===== */
+  @media (min-width: 768px) and (min-height: 541px) {
+    .desktop-strip { display: flex; }
+    .bottom-bar { display: none !important; }
+    .inline-nav { display: flex; }
+    .kbd-hint { display: block; }
+    .main { padding: 18px 20px 40px; }
+    .q-card { padding: 24px; gap: 16px; }
+    .q-text { font-size: 1.2rem; }
+    .opt-btn { padding: 14px 16px; font-size: 0.98rem; }
+    .modal-bg { align-items: center; padding: 16px; }
+    .sheet { border-radius: 16px; border: 1px solid var(--border); padding-bottom: 0; }
+  }
+
+  /* ===== MOBILE LANDSCAPE (short height, wide screen) ===== */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .topbar {
+      padding: 4px calc(10px + var(--safe-r)) 4px calc(10px + var(--safe-l));
+    }
+    .mode-btn {
+      padding: 4px 9px;
+      font-size: 0.78rem;
+    }
+    .btn-icon {
+      height: 28px;
+      min-width: 28px;
+      padding: 3px 7px;
+      font-size: 0.82rem;
+    }
+    .mini-stat {
+      padding: 3px 8px;
+      font-size: 0.74rem;
+    }
+    .main {
+      padding: 8px calc(10px + var(--safe-r)) calc(8px + var(--safe-b)) calc(10px + var(--safe-l));
+    }
+    .bottom-bar { display: none !important; }
+    .inline-nav { display: flex; border-top: none; }
+    .desktop-strip { display: none !important; }
+
+    /* Split 2-column question card via Grid so everything fits in 1 screen */
+    .q-card.split-card {
+      display: grid;
+      grid-template-columns: 44% 1fr;
+      grid-template-rows: 1fr auto;
+      column-gap: 14px;
+      row-gap: 8px;
+      padding: 12px 14px;
+      min-height: calc(100dvh - 56px - var(--safe-t) - var(--safe-b));
+    }
+    .q-card.split-card .q-left {
+      grid-column: 1;
+      grid-row: 1;
+      border-right: 1px solid var(--border);
+      padding-right: 12px;
+      overflow-y: auto;
+    }
+    .q-card.split-card .q-right {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      justify-content: center;
+    }
+    .q-card.split-card .inline-nav {
+      grid-column: 1;
+      grid-row: 2;
+      border-right: 1px solid var(--border);
+      padding-right: 12px;
+      padding-top: 4px;
+    }
+    .q-text {
+      font-size: 0.96rem;
+      line-height: 1.35;
+    }
+    .options-list {
+      gap: 6px;
+    }
+    .opt-btn {
+      padding: 8px 10px;
+      min-height: 40px;
+      font-size: 0.85rem;
+      line-height: 1.28;
+      border-radius: 10px;
+    }
+    .opt-key {
+      width: 22px;
+      height: 22px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+    .feedback {
+      padding: 6px 9px;
+      font-size: 0.78rem;
+    }
+    .inline-nav button {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+    .modal-bg { align-items: center; padding: 10px; }
+    .sheet { border-radius: 14px; border: 1px solid var(--border); max-height: 92dvh; }
+  }
+
+  @media (max-width: 420px) {
+    .mode-btn { padding: 6px 8px; font-size: 0.78rem; }
+    .mini-stat .stat-extra { display: none; }
+  }
+</style></head><body>
+<div class="app-shell">
+<header class="topbar"><div class="topbar-inner">
+<div class="mode-switch"><button class="mode-btn active" data-mode="practice">Тренировка</button><button class="mode-btn" data-mode="exam">Экзамен</button><button class="mode-btn" data-mode="browse">Все вопросы</button></div>
+<div class="top-actions"><button class="mini-stat" id="stats">0/0 · 0%</button><button class="btn-icon" id="theme">🌙</button></div>
+</div></header><div class="top-progress"><div class="top-progress-fill" id="progress"></div></div>
+<main class="main">
+<section id="practice"><div class="panel" style="margin-bottom:12px"><label>Раздел　<select id="module"><option value="all">Все NetAcad</option><option value="Module 1">Module 1–3 (44)</option><option value="Module 2">Module 4–6 (43)</option><option value="Module 3">Module 7–9 (41)</option><option value="Module 4">Module 10–12 (43)</option></select></label><label style="margin-left:10px"><input type="checkbox" id="shuffle"> Перемешать</label></div><div id="card"></div></section>
+<section id="exam" class="hidden"><div id="setup" class="panel"><h2>Пробный экзамен</h2><p style="color:var(--muted);margin:8px 0 14px">Ответы будут показаны после завершения.</p><label>Раздел　<select id="ecat"><option value="all">Все вопросы</option><option value="Module 1">Module 1–3</option><option value="Module 2">Module 4–6</option><option value="Module 3">Module 7–9</option><option value="Module 4">Module 10–12</option></select></label><br><br><label>Количество　<select id="ecount"><option>20</option><option>30</option><option>50</option><option>100</option><option value="all">Все доступные</option></select></label><br><br><label>Таймер　<select id="etime"><option value="0">Без таймера</option><option value="15">15 минут</option><option value="30">30 минут</option><option value="45">45 минут</option><option value="60">60 минут</option></select></label><br><br><button class="btn-primary" id="start">Начать экзамен →</button></div><div id="erun" class="hidden"></div><div id="eres" class="hidden"></div></section>
+<section id="browse" class="hidden"><div class="panel"><input id="search" placeholder="Поиск по вопросам и ответам" style="width:100%;padding:10px"><label><input type="checkbox" id="showans" checked> Показывать правильные ответы</label></div><div id="list"></div></section>
+</main>
+<footer class="bottom-bar"><button id="prev">← Назад</button><div class="bottom-center" id="counter">1 / 0</div><button class="btn-primary" id="next">Далее →</button></footer>
+</div>
+<script>
+let QUESTIONS = [{"id":1,"cat":"Module 1","q":"During a routine inspection, a technician discovered that software that was installed on a computer was secretly collecting data about websites that were visited by users of the computer. Which type of threat is affecting this computer?","opts":["Spyware","Zero-day attack","Identity theft","DoS attack"],"ans":0},{"id":2,"cat":"Module 1","q":"Which term refers to a network that provides secure access to the corporate offices by suppliers, customers and collaborators?","opts":["Intranet","Extendednet","Extranet","Internet"],"ans":2},{"id":3,"cat":"Module 1","q":"A large corporation has modified its network to allow users to access network resources from their personal laptops and smart phones. Which networking trend does this describe?","opts":["Cloud computing","Online collaboration","Video conferencing","Bring your own device"],"ans":3},{"id":4,"cat":"Module 1","q":"What is an ISP?","opts":["It is a networking device that combines the functionality of several different networking devices in one.","It is an organization that enables individuals and businesses to connect to the Internet.","It is a protocol that establishes how computers within a local network communicate.","It is a standards body that develops cabling and wiring standards for networking."],"ans":1},{"id":5,"cat":"Module 1","q":"In which scenario would the use of a WISP be recommended?","opts":["A farm in a rural area without wired broadband access","An apartment in a building with cable access to the Internet","Any home with multiple wireless devices","An Internet cafe in a city"],"ans":0},{"id":6,"cat":"Module 1","q":"What characteristic of a network enables it to quickly grow to support new users and applications without impacting the performance of the service being delivered to existing users?","opts":["Accessibility","Scalability","Reliability","Quality of service"],"ans":1},{"id":7,"cat":"Module 1","q":"A college is building a new dormitory on its campus. Workers are digging in the ground to install a new water pipe for the dormitory. A worker accidentally damages a fiber optic cable that connects two of the existing dormitories to the campus data center. Although the cable has been cut, students in the dormitories only experience a very short interruption of network services. What characteristic of the network is shown here?","opts":["Security","Scalability","Integrity","Fault tolerance","Quality of service (QoS)"],"ans":3},{"id":9,"cat":"Module 1","q":"Which device performs the function of determining the path that messages should take through internetworks?","opts":["A firewall","A web server","A DSL modem","A router"],"ans":3},{"id":11,"cat":"Module 1","q":"What type of network must a home user access in order to do online shopping?","opts":["An intranet","The Internet","A local area network","An extranet"],"ans":1},{"id":12,"cat":"Module 1","q":"How does BYOD change the way in which businesses implement networks?","opts":["BYOD users are responsible for their own network security, thus reducing the need for organizational security policies.","BYOD requires organizations to purchase laptops rather than desktops.","BYOD devices are more expensive than devices that are purchased by an organization.","BYOD provides flexibility in where and how users can access network resources."],"ans":3},{"id":13,"cat":"Module 1","q":"An employee wants to access the network of the organization remotely, in the safest possible way. What network feature would allow an employee to gain secure remote access to a company network?","opts":["IPS","BYOD","ACL","VPN"],"ans":3},{"id":14,"cat":"Module 1","q":"What is the Internet?","opts":["It provides network access for mobile devices.","It is a private network for an organization with LAN and WAN connections.","It provides connections through interconnected global networks.","It is a network based on Ethernet technology."],"ans":2},{"id":16,"cat":"Module 1","q":"Which statement is true about the running configuration file in a Cisco IOS device?","opts":["It should be deleted using the erase running-config command.","It affects the operation of the device immediately when modified.","It is automatically saved when the router reboots.","It is stored in NVRAM."],"ans":1},{"id":18,"cat":"Module 1","q":"Which type of access is secured on a Cisco router or switch with the enable secret command?","opts":["Privileged EXEC","Console line","AUX port","Virtual terminal"],"ans":0},{"id":19,"cat":"Module 1","q":"What is the default SVI on a Cisco switch?","opts":["VLAN99","VLAN100","VLAN1","VLAN999"],"ans":2},{"id":21,"cat":"Module 1","q":"What is the function of the shell in an OS?","opts":["It interfaces between the users and the kernel.","It provides dedicated firewall services.","It interacts with the device hardware.","It provides the intrusion protection services for the device."],"ans":0},{"id":22,"cat":"Module 1","q":"A router with a valid operating system contains a configuration file stored in NVRAM. The configuration file has an enable secret password but no console password. When the router boots up, which mode will display?","opts":["Privileged EXEC mode","Global configuration mode","User EXEC mode","Setup mode"],"ans":2},{"id":23,"cat":"Module 1","q":"An administrator has just changed the IP address of an interface on an IOS device. What else must be done in order to apply those changes to the device?","opts":["Nothing must be done. Changes to the configuration on an IOS device take effect as soon as the command is typed correctly and the Enter key has been pressed.","Copy the information in the startup configuration file to the running configuration.","Reload the device and type yes when prompted to save the configuration.","Copy the running configuration to the startup configuration file."],"ans":0},{"id":24,"cat":"Module 1","q":"Which memory location on a Cisco router or switch will lose all content when the device is restarted?","opts":["ROM","RAM","NVRAM","Flash"],"ans":1},{"id":25,"cat":"Module 1","q":"Why would a technician enter the command copy startup-config running-config?","opts":["To copy an existing configuration into RAM","To make a changed configuration the new startup configuration","To remove all configurations from the switch","To save an active configuration to NVRAM"],"ans":0},{"id":26,"cat":"Module 1","q":"Which functionality is provided by DHCP?","opts":["Remote switch management","Automatic assignment of an IP address to each host","Translation of IP addresses to domain names","End-to-end connectivity test"],"ans":1},{"id":28,"cat":"Module 1","q":"Which memory location on a Cisco router or switch stores the startup configuration file?","opts":["Flash","ROM","NVRAM","RAM"],"ans":2},{"id":29,"cat":"Module 1","q":"To what subnet does the IP address 10.1.100.50 belong if a subnet mask of 255.255.0.0 is used?","opts":["10.1.100.32","10.0.0.0","10.1.100.0","10.1.0.0"],"ans":3},{"id":31,"cat":"Module 1","q":"What type of communication will send a message to all devices on a local area network?","opts":["Allcast","Broadcast","Unicast","Multicast"],"ans":1},{"id":32,"cat":"Module 1","q":"In computer communication, what is the purpose of message encoding?","opts":["To convert information to the appropriate form for transmission","To negotiate correct timing for successful communication","To interpret information","To break large messages into smaller frames"],"ans":0},{"id":33,"cat":"Module 1","q":"Which message delivery option is used when all devices need to receive the same message simultaneously?","opts":["Broadcast","Duplex","Multicast","Unicast"],"ans":0},{"id":35,"cat":"Module 1","q":"What is the purpose of protocols in data communications?","opts":["Providing the rules required for a specific type of communication to occur","Dictating the content of the message sent during communication","Specifying the bandwidth of the channel or medium for each type of communication","Specifying the device operating systems that will support the communication"],"ans":0},{"id":36,"cat":"Module 1","q":"Which logical address is used for delivery of data to a remote network?","opts":["Source MAC address","Source IP address","Destination port number","Destination MAC address","Destination IP address"],"ans":4},{"id":37,"cat":"Module 1","q":"What is the general term that is used to describe a piece of data at any layer of a networking model?","opts":["Packet","Segment","Frame","Protocol data unit"],"ans":3},{"id":39,"cat":"Module 1","q":"Which layer of the OSI model defines services to segment and reassemble data for individual communications between end devices?","opts":["Transport","Application","Session","Presentation","Network"],"ans":0},{"id":40,"cat":"Module 1","q":"Which type of communication will send a message to a group of host destinations simultaneously?","opts":["Multicast","Broadcast","Unicast","Anycast"],"ans":0},{"id":41,"cat":"Module 1","q":"What process is used to receive transmitted data and convert it into a readable message?","opts":["Encapsulation","Decoding","Flow control","Access control"],"ans":1},{"id":42,"cat":"Module 1","q":"What is done to an IP packet before it is transmitted over the physical medium?","opts":["It is encapsulated in a Layer 2 frame.","It is tagged with information guaranteeing reliable delivery.","It is segmented into smaller individual pieces.","It is encapsulated into a TCP segment."],"ans":0},{"id":43,"cat":"Module 1","q":"What process is used to place one message inside another message for transfer from the source to the destination?","opts":["Decoding","Flow control","Access control","Encapsulation"],"ans":3},{"id":44,"cat":"Module 1","q":"A web client is sending a request for a webpage to a web server. From the perspective of the client, what is the correct order of the protocol stack that is used to prepare the request for transmission?","opts":["Ethernet, TCP, IP, HTTP","Ethernet, IP, TCP, HTTP","HTTP, TCP, IP, Ethernet","HTTP, IP, TCP, Ethernet"],"ans":2},{"id":45,"cat":"Module 2","q":"Why are two strands of fiber used for a single fiber optic connection?","opts":["They prevent crosstalk from causing interference on the connection.","The two strands allow the data to travel for longer distances without degrading.","They allow for full-duplex connectivity.","They increase the speed at which the data can travel."],"ans":2},{"id":46,"cat":"Module 2","q":"What is the purpose of the OSI physical layer?","opts":["Exchanging frames between nodes over physical network media","Controlling access to media","Transmitting bits across the local media","Performing error detection on received frames"],"ans":2},{"id":47,"cat":"Module 2","q":"Which procedure is used to reduce the effect of crosstalk in copper cables?","opts":["Designing a cable infrastructure to avoid crosstalk interference","Twisting opposing circuit wire pairs together","Wrapping the bundle of wires with metallic shielding","Requiring proper grounding connections","Avoiding sharp bends during installation"],"ans":1},{"id":48,"cat":"Module 2","q":"Which type of UTP cable is used to connect a PC to a switch port?","opts":["Crossover","Console","Rollover","Straight-through"],"ans":3},{"id":49,"cat":"Module 2","q":"Which standards organization oversees development of wireless LAN standards?","opts":["TIA","IEEE","IANA","ISO"],"ans":1},{"id":50,"cat":"Module 2","q":"A network administrator is designing a new network infrastructure that includes both wired and wireless connectivity. Under which situation would a wireless connection be recommended?","opts":["The end-user device requires a dedicated connection because of performance requirements.","The end-user device only has an Ethernet NIC.","The end-user device area has a high concentration of RFI.","The end-user device needs mobility when connecting to the network."],"ans":3},{"id":51,"cat":"Module 2","q":"What is a characteristic of UTP cabling?","opts":["Immunity to electrical hazards","Cladding","Woven copper braid or metallic foil","Cancellation"],"ans":3},{"id":52,"cat":"Module 2","q":"Which statement correctly describes frame encoding?","opts":["It transmits data signals along with a clock signal which occurs at evenly spaced time durations.","It uses the characteristic of one wave to modify another wave.","It converts bits into a predefined code in order to provide a predictable pattern to help distinguish data bits from control bits.","It generates the electrical, optical, or wireless signals that represent the binary numbers of the frame."],"ans":2},{"id":53,"cat":"Module 2","q":"A network administrator is troubleshooting connectivity issues on a server. Using a tester, the administrator notices that the signals generated by the server NIC are distorted and not usable. In which layer of the OSI model is the error categorized?","opts":["Physical layer","Network layer","Presentation layer","Data link layer"],"ans":0},{"id":54,"cat":"Module 2","q":"What is one advantage of using fiber optic cabling rather than copper cabling?","opts":["It is usually cheaper than copper cabling.","It is able to carry signals much farther than copper cabling.","It is easier to terminate and install than copper cabling.","It is able to be installed around sharp bends."],"ans":1},{"id":55,"cat":"Module 2","q":"What is the definition of bandwidth?","opts":["The speed at which bits travel on the network","The amount of data that can flow from one place to another in a given amount of time","The measure of usable data transferred over a given period of time","The speed of bits across the media over a given period of time"],"ans":1},{"id":56,"cat":"Module 2","q":"What is indicated by the term throughput?","opts":["The measure of the usable data transferred across the media","The measure of the bits transferred across the media over a given period of time","The capacity of a particular medium to carry data","The guaranteed data transfer rate offered by an ISP","The time it takes for a message to get from sender to receiver"],"ans":1},{"id":57,"cat":"Module 2","q":"A wireless LAN is being deployed inside the new one room office that is occupied by the park ranger. The office is located at the highest part of the national park. After network testing is complete, the technicians report that the wireless LAN signal is occasionally affected by some type of interference. What is a possible cause of the signal distortion?","opts":["The number of wireless devices that are used in the wireless LAN","The large number of trees that surround the office","The microwave oven","The elevated location where the wireless LAN was installed"],"ans":2},{"id":58,"cat":"Module 2","q":"What type of cable is used to connect a workstation serial port to a Cisco router console port?","opts":["Coaxial","Straight-through","Rollover","Crossover"],"ans":2},{"id":59,"cat":"Module 2","q":"Which characteristic describes crosstalk?","opts":["The distortion of the transmitted messages from signals carried in adjacent wires","The loss of wireless signal over excessive distance from the access point","The distortion of the network signal from fluorescent lighting","The weakening of the network signal over long cable lengths"],"ans":0},{"id":60,"cat":"Module 2","q":"What is the binary representation for the decimal number 173?","opts":["10100111","10110101","10101101","10100101"],"ans":2},{"id":61,"cat":"Module 2","q":"Given the binary address of 11101100 00010001 00001100 00001010, which address does this represent in dotted decimal format?","opts":["236.17.12.6","234.16.12.10","234.17.10.9","236.17.12.10"],"ans":3},{"id":62,"cat":"Module 2","q":"How many binary bits exist within an IPv6 address?","opts":["48","64","32","256","128"],"ans":4},{"id":63,"cat":"Module 2","q":"What is the binary equivalent of the decimal number 232?","opts":["11000110","10011000","11101000","11110010"],"ans":2},{"id":65,"cat":"Module 2","q":"Which IPv4 address format was created for ease of use by people and is expressed as 201.192.1.14?","opts":["Dotted decimal","Hexadecimal","ASCII","Binary"],"ans":0},{"id":66,"cat":"Module 2","q":"What is the dotted decimal representation of the IPv4 address 11001011.00000000.01110001.11010011?","opts":["203.0.113.211","198.51.100.201","209.165.201.223","192.0.2.199"],"ans":0},{"id":67,"cat":"Module 2","q":"What is the decimal equivalent of the binary number 10010101?","opts":["168","157","192","149"],"ans":3},{"id":68,"cat":"Module 2","q":"What is the decimal equivalent of the hex number 0x3F?","opts":["77","63","87","93"],"ans":1},{"id":69,"cat":"Module 2","q":"What is the dotted decimal representation of the IPv4 address which is represented as the binary string 00001010.01100100.00010101.00000001?","opts":["100.21.10.1","10.10.20.1","10.100.21.1","100.10.11.1"],"ans":2},{"id":70,"cat":"Module 2","q":"What is the decimal equivalent of 0xC9?","opts":["201","185","200","199"],"ans":0},{"id":71,"cat":"Module 2","q":"Which is a valid hexadecimal number?","opts":["G","H","J","F"],"ans":3},{"id":72,"cat":"Module 2","q":"What is the binary representation of 0xCA?","opts":["10111010","11001010","11010101","11011010"],"ans":1},{"id":73,"cat":"Module 2","q":"How many bits are in an IPv4 address?","opts":["128","32","256","64"],"ans":1},{"id":74,"cat":"Module 2","q":"What identifier is used at the data link layer to uniquely identify an Ethernet device?","opts":["MAC address","TCP port number","UDP port number","Sequence number","IP address"],"ans":0},{"id":75,"cat":"Module 2","q":"What attribute of a NIC would place it at the data link layer of the OSI model?","opts":["IP address","Attached Ethernet cable","MAC address","TCP/IP protocol stack","RJ-45 port"],"ans":2},{"id":77,"cat":"Module 2","q":"What is true concerning physical and logical topologies?","opts":["Logical topologies refer to how a network transfers data between devices.","The logical topology is always the same as the physical topology.","Physical topologies display the IP addressing scheme of each network.","Physical topologies are concerned with how a network transfers frames."],"ans":0},{"id":78,"cat":"Module 2","q":"What method is used to manage contention-based access on a wireless network?","opts":["CSMA/CA","Priority ordering","CSMA/CD","Token passing"],"ans":0},{"id":79,"cat":"Module 2","q":"A technician has been asked to develop a physical topology for a network that provides a high level of redundancy. Which physical topology requires that every node is attached to every other node on the network?","opts":["Ring","Star","Mesh","Hierarchical","Bus"],"ans":2},{"id":80,"cat":"Module 2","q":"Which statement describes the half-duplex mode of data transmission?","opts":["Data that is transmitted over the network flows in one direction to many different destinations simultaneously.","Data that is transmitted over the network flows in one direction at a time.","Data that is transmitted over the network can only flow in one direction.","Data that is transmitted over the network flows in both directions at the same time."],"ans":1},{"id":81,"cat":"Module 2","q":"Which is a function of the Logical Link Control (LLC) sublayer?","opts":["To identify which network layer protocol is being used","To accept segments and package them into data units that are called packets","To define the media access processes that are performed by the hardware","To provide data link layer addressing"],"ans":0},{"id":82,"cat":"Module 2","q":"Which data link layer media access control method does Ethernet use with legacy Ethernet hubs?","opts":["Turn taking","CSMA/CD","Determinism","Token passing"],"ans":1},{"id":84,"cat":"Module 2","q":"Which layer of the OSI model is responsible for specifying the encapsulation method used for specific types of media?","opts":["Data link","Application","Transport","Physical"],"ans":0},{"id":85,"cat":"Module 2","q":"What type of physical topology can be created by connecting all Ethernet cables to a central device?","opts":["Star","Mesh","Bus","Ring"],"ans":0},{"id":87,"cat":"Module 2","q":"Although CSMA/CD is still a feature of Ethernet, why is it no longer necessary?","opts":["The virtually unlimited availability of IPv6 addresses","The use of CSMA/CA","The development of half-duplex switch operation","The use of full-duplex capable Layer 2 switches","The use of Gigabit Ethernet speeds"],"ans":3},{"id":89,"cat":"Module 3","q":"What statement describes a characteristic of MAC addresses?","opts":["They are added as part of a Layer 3 PDU.","They have a 32-bit binary value.","They are only routable within the private network.","They must be globally unique."],"ans":3},{"id":90,"cat":"Module 3","q":"What is the special value assigned to the first 24 bits of a multicast MAC address transporting an IPv4 packet?","opts":["FF-FF-FE","FF-00-5E","01-5E-00","01-00-5E"],"ans":3},{"id":91,"cat":"Module 3","q":"What will a host on an Ethernet network do if it receives a frame with a unicast destination MAC address that does not match its own MAC address?","opts":["It will remove the frame from the media.","It will forward the frame to the next host.","It will strip off the data-link frame to check the destination IP address.","It will discard the frame."],"ans":3},{"id":92,"cat":"Module 3","q":"Which network device makes forwarding decisions based on the destination MAC address that is contained in the frame?","opts":["Switch","Hub","Repeater","Router"],"ans":0},{"id":93,"cat":"Module 3","q":"Which network device has the primary function to send data to a specific destination based on the information found in the MAC address table?","opts":["Router","Hub","Switch","Modem"],"ans":2},{"id":94,"cat":"Module 3","q":"Which function or operation is performed by the LLC sublayer?","opts":["It adds a header and trailer to a packet to form an OSI Layer 2 PDU.","It is responsible for media access control.","It performs data encapsulation.","It communicates with upper protocol layers."],"ans":3},{"id":95,"cat":"Module 3","q":"What happens to runt frames received by a Cisco Ethernet switch?","opts":["The frame is dropped.","The frame is broadcast to all other devices on the same network.","The frame is sent to the default gateway.","The frame is returned to the originating network device."],"ans":0},{"id":96,"cat":"Module 3","q":"What addressing information is recorded by a switch to build its MAC address table?","opts":["The destination Layer 2 address of outgoing frames","The source Layer 2 address of incoming frames","The destination Layer 3 address of incoming packets","The source Layer 3 address of outgoing packets"],"ans":1},{"id":97,"cat":"Module 3","q":"What is auto-MDIX?","opts":["A feature that detects Ethernet cable type","An Ethernet connector type","A type of Cisco switch","A feature to automatically determine speed and duplex"],"ans":0},{"id":98,"cat":"Module 3","q":"What type of address is 01-00-5E-0A-00-02?","opts":["An address that reaches every host in the network","An address that reaches a specific group of hosts","An address that reaches one specific host","An address that reaches every host inside a local subnet"],"ans":1},{"id":99,"cat":"Module 3","q":"Which statement is true about MAC addresses?","opts":["The first three bytes are used by the vendor assigned OUI.","The ISO is responsible for MAC addresses regulations.","MAC addresses are implemented by software.","A NIC only needs a MAC address if connected to a WAN."],"ans":0},{"id":102,"cat":"Module 3","q":"Which command can be used on a Windows host to display the routing table?","opts":["show ip route","tracert","netstat -s","netstat -r"],"ans":3},{"id":103,"cat":"Module 3","q":"What information is added during encapsulation at OSI Layer 3?","opts":["Source and destination IP address","Source and destination MAC","Source and destination application protocol","Source and destination port number"],"ans":0},{"id":104,"cat":"Module 3","q":"How does the network layer use the MTU value?","opts":["To increase speed of delivery, the network layer ignores the MTU.","The MTU is passed to the network layer by the data link layer.","The network layer depends on the data link layer to set the MTU, and adjusts the speed of transmission to accommodate it.","The network layer depends on the higher level layers to determine the MTU."],"ans":1},{"id":105,"cat":"Module 3","q":"Which characteristic describes an IPv6 enhancement over IPv4?","opts":["The IPv6 header is simpler than the IPv4 header is, which improves packet handling.","Both IPv4 and IPv6 support authentication, but only IPv6 supports privacy capabilities.","The IPv6 address space is four times bigger than the IPv4 address space.","IPv6 addresses are based on 128-bit flat addressing as opposed to IPv4 which is based on 32-bit hierarchical addressing."],"ans":0},{"id":106,"cat":"Module 3","q":"Which statement accurately describes a characteristic of IPv4?","opts":["All IPv4 addresses are assignable to hosts.","An IPv4 header has fewer fields than an IPv6 header has.","IPv4 natively supports IPsec.","IPv4 has a 32-bit address space."],"ans":3},{"id":107,"cat":"Module 3","q":"When a router receives a packet, what information must be examined in order for the packet to be forwarded to a remote destination?","opts":["Destination MAC address","Destination IP address","Source IP address","Source MAC address"],"ans":1},{"id":108,"cat":"Module 3","q":"A computer has to send a packet to a destination host in the same LAN. How will the packet be sent?","opts":["The packet will be sent only to the default gateway.","The packet will be sent to the default gateway first, and then, depending on the response from the gateway, it may be sent to the destination host.","The packet will be sent directly to the destination host.","The packet will first be sent to the default gateway, and then from the default gateway it will be sent directly to the destination host."],"ans":2},{"id":109,"cat":"Module 3","q":"Which IPv4 address can a host use to ping the loopback interface?","opts":["126.0.0.0","127.0.0.0","127.0.0.1","126.0.0.1"],"ans":2},{"id":110,"cat":"Module 3","q":"When a connectionless protocol is in use at a lower layer of the OSI model, how is missing data detected and retransmitted if necessary?","opts":["Upper-layer connection-oriented protocols keep track of the data received and can request retransmission from the upper-level protocols on the sending host.","Connectionless acknowledgements are used to request retransmission.","The best-effort delivery process guarantees that all packets that are sent are received.","Network layer IP protocols manage the communication sessions if connection-oriented transport services are not available."],"ans":0},{"id":111,"cat":"Module 3","q":"What was the reason for the creation and implementation of IPv6?","opts":["To make reading a 32-bit address easier","To provide more address space in the Internet Names Registry","To allow NAT support for private addressing","To relieve IPv4 address depletion"],"ans":3},{"id":112,"cat":"Module 3","q":"Which information is used by routers to forward a data packet toward its destination?","opts":["Source IP address","Destination data-link address","Destination IP address","Source data-link address"],"ans":2},{"id":113,"cat":"Module 3","q":"Which field in an IPv4 packet header will typically stay the same during its transmission?","opts":["Destination Address","Flag","Packet Length","Time-to-Live"],"ans":0},{"id":114,"cat":"Module 3","q":"Which field in an IPv6 packet is used by the router to determine if a packet has expired and should be dropped?","opts":["Address Unreachable","Hop Limit","TTL","No Route to Destination"],"ans":1},{"id":115,"cat":"Module 3","q":"Which router component holds the routing table, ARP cache, and running configuration file?","opts":["ROM","Flash","RAM","NVRAM"],"ans":2},{"id":116,"cat":"Module 3","q":"What type of information is contained in an ARP table?","opts":["IPv4 address to MAC address mappings","Domain name to IPv4 address mappings","Routes to reach destination networks","Switch ports associated with destination MAC addresses"],"ans":0},{"id":117,"cat":"Module 3","q":"A PC is configured to obtain an IPv4 address automatically from network 192.168.1.0/24. The network administrator issues the arp -a command and notices an entry of 192.168.1.255 ff-ff-ff-ff-ff-ff. Which statement describes this entry?","opts":["This entry refers to the PC itself.","This is a static map entry.","This entry maps to the default gateway.","This is a dynamic map entry."],"ans":1},{"id":118,"cat":"Module 3","q":"A cybersecurity analyst believes an attacker is spoofing the MAC address of the default gateway to perform a man-in-the-middle attack. Which command should the analyst use to view the MAC address a host is using to reach the default gateway?","opts":["netstat -r","route print","ipconfig /all","arp -a"],"ans":3},{"id":119,"cat":"Module 3","q":"What will a Layer 2 switch do when the destination MAC address of a received frame is not in the MAC table?","opts":["It broadcasts the frame out of all ports on the switch.","It initiates an ARP request.","It forwards the frame out of all ports except for the port at which the frame was received.","It notifies the sending host that the frame cannot be delivered."],"ans":2},{"id":121,"cat":"Module 3","q":"How does the ARP process use an IPv4 address?","opts":["To determine the amount of time a packet takes when traveling from source to destination","To determine the network number based on the number of bits in the IPv4 address","To determine the MAC address of the remote destination host","To determine the MAC address of a device on the same network"],"ans":3},{"id":122,"cat":"Module 3","q":"What is one function of the ARP protocol?","opts":["Maintaining a table of domain names with their resolved IP addresses","Resolving an IPv4 address to a MAC address","Mapping a domain name to its IP address","Obtaining an IPv4 address automatically"],"ans":1},{"id":123,"cat":"Module 3","q":"Which action is taken by a Layer 2 switch when it receives a Layer 2 broadcast frame?","opts":["It sends the frame to all ports.","It drops the frame.","It sends the frame to all ports that are registered to forward broadcasts.","It sends the frame to all ports except the port on which it received the frame."],"ans":3},{"id":124,"cat":"Module 3","q":"What addresses are mapped by ARP?","opts":["Destination IPv4 address to the destination host name","IPv4 address to a destination MAC address","Destination IPv4 address to the source MAC address","Destination MAC address to the source IPv4 address"],"ans":1},{"id":125,"cat":"Module 3","q":"When an IPv4 packet is sent to a host on a remote network, what information is provided by ARP?","opts":["The IPv4 address of the destination host","The MAC address of the switch port that connects to the sending host","The MAC address of the router interface closest to the sending host","The IPv4 address of the default gateway"],"ans":2},{"id":126,"cat":"Module 3","q":"The ARP table in a switch maps which two types of address together?","opts":["Layer 3 address to a Layer 2 address","Layer 4 address to a Layer 2 address","Layer 3 address to a Layer 4 address","Layer 2 address to a Layer 4 address"],"ans":0},{"id":127,"cat":"Module 3","q":"What is the purpose of ARP in an IPv4 network?","opts":["To obtain a specific MAC address when an IP address is known","To forward data onward based on the destination MAC address.","To forward data onward based on the destination IP address","To build the MAC address table in a switch from the information that is gathered"],"ans":0},{"id":128,"cat":"Module 3","q":"Which destination address is used in an ARP request frame?","opts":["127.0.0.1","255.255.255.255","FFFF.FFFF.FFFF","0.0.0.0","01-00-5E-00-AA-23"],"ans":2},{"id":129,"cat":"Module 4","q":"A router boots and enters setup mode. What is the reason for this?","opts":["The IOS image is corrupt.","The configuration file is missing from NVRAM.","Cisco IOS is missing from flash memory.","The POST process has detected hardware failure."],"ans":1},{"id":130,"cat":"Module 4","q":"Which command is used to encrypt all passwords in a router configuration file?","opts":["Router_A (config) # encrypt password","Router_A (config) # enable password","Router_A (config) # service password-encryption","Router_A (config) # enable secret"],"ans":2},{"id":131,"cat":"Module 4","q":"Company policy requires using the most secure method to safeguard access to the privileged exec and configuration mode on the routers. The privileged exec password is trustknow 1. Which of the following router commands achieves the goal of providing the highest level of security?","opts":["enable password trustknow 1","enable secret trustknow1","secret password trustknow1","service password-encryption"],"ans":1},{"id":132,"cat":"Module 4","q":"What will be the response from the router after the command, \"router(config)# hostname portsmouth\" is entered?","opts":["router(config-host)#","? command not recognized router(config)#","hostname = portsmouth portsmouth#","portsmouth>","portsmouth(config)#","invalid input detected"],"ans":4},{"id":133,"cat":"Module 4","q":"An administrator is configuring a new router to permit out-of-band management access. Which set of commands will allow the required login using a password of cisco?","opts":["Router(config)# line console 0 Router(config-line)# password cisco Router(config-line)# exit Router(config) service password-encryption","Router(config)# line vty 0 4 Router(config-line)# password cisco Router(config-line)# login","Router(config)# line console 0 Router(config-line)# password cisco Router(config-line)# login","Router(config)# line vty 0 4 Router(config-line)# password manage Router(config-line)# exit Router(config)# enable password cisco"],"ans":2},{"id":134,"cat":"Module 4","q":"Which command can be used on a Cisco router to display all interfaces, the IPv4 address assigned, and the current status?","opts":["ping","show ip interface brief","show interface fa0/1","show ip route"],"ans":1},{"id":135,"cat":"Module 4","q":"Which CLI mode allows users to access all device commands, such as those used for configuration, management, and troubleshooting?","opts":["User EXEC mode","Privileged EXEC mode","Global configuration mode","Interface configuration mode"],"ans":1},{"id":136,"cat":"Module 4","q":"What is the purpose of the startup configuration file on a Cisco router?","opts":["To provide a limited backup version of the IOS, in case the router cannot load the full featured IOS","To contain the configuration commands that the router IOS is currently using","To facilitate the basic operation of the hardware components of a device","To contain the commands that are used to initially configure a router on startup"],"ans":3},{"id":137,"cat":"Module 4","q":"Which characteristic describes the default gateway of a host computer?","opts":["The logical address of the router interface on the same network as the host computer","The physical address of the router interface on the same network as the host computer","The physical address of the switch interface connected to the host computer","The logical address assigned to the switch interface connected to the router"],"ans":0},{"id":138,"cat":"Module 4","q":"What is the purpose of the banner motd command?","opts":["It provides a way to make announcements to those who log in to a router.","It configures a message that will identify printed documents to LAN users.","It provides an easy way of communicating with any user attached to a router's LANs.","It is a way that routers communicate the status of their links with one another"],"ans":0},{"id":139,"cat":"Module 4","q":"A technician is configuring a router to allow for all forms of management access. As part of each different type of access, the technician is trying to type the command login. Which configuration mode should be entered to do this task?","opts":["Privileged EXEC mode","User executive mode","Global configuration mode","Any line configuration mode"],"ans":3},{"id":140,"cat":"Module 4","q":"What is stored in the NVRAM of a Cisco router?","opts":["The bootup instructions","The startup configuration","The Cisco IOS","The running configuration"],"ans":1},{"id":141,"cat":"Module 4","q":"Which statement regarding the service password-encryption command is true?","opts":["To see the passwords encrypted by the service password-encryption command in plain text, issue the no service password-encryption command.","As soon as the service password-encryption command is entered, all currently set passwords formerly displayed in plain text are encrypted.","It is configured in privileged EXEC mode.","It encrypts only line mode passwords."],"ans":1},{"id":142,"cat":"Module 4","q":"What is the prefix length notation for the subnet mask 255.255.255.224?","opts":["/25","/28","/27","/26"],"ans":2},{"id":143,"cat":"Module 4","q":"How many valid host addresses are available on an IPv4 subnet that is configured with a /26 mask?","opts":["62","64","190","192","254"],"ans":0},{"id":144,"cat":"Module 4","q":"Which subnet mask would be used if 5 host bits are available?","opts":["255.255.255.224","255.255.255.128","255.255.255.240","255.255.255.0"],"ans":0},{"id":145,"cat":"Module 4","q":"A network administrator subnets the 192.168.10.0/24 network into subnets with /26 masks. How many equal-sized subnets are created?","opts":["1","64","4","16","2","8"],"ans":2},{"id":146,"cat":"Module 4","q":"What subnet mask is represented by the slash notation /20?","opts":["255.255.255.248","255.255.255.192","255.255.255.0","255.255.240.0","255.255.224.0"],"ans":3},{"id":147,"cat":"Module 4","q":"Which statement is true about variable-length subnet masking?","opts":["Subnets may only be subnetted one additional time.","Bits are returned, rather than borrowed, to create additional subnets.","The size of each subnet may be different, depending on requirements.","Each subnet is the same size."],"ans":2},{"id":148,"cat":"Module 4","q":"Why does a Layer 3 device perform the ANDing process on a destination IP address and subnet mask?","opts":["To identify faulty frames","To identify the host address of the destination host","To identify the network address of the destination network","To identify the broadcast address of the destination network"],"ans":2},{"id":149,"cat":"Module 4","q":"How many usable IP addresses are available on the 192.168.1.0/27 network?","opts":["16","254","62","30","256","32"],"ans":3},{"id":150,"cat":"Module 4","q":"Which subnet mask would be used if exactly 4 host bits are available?","opts":["255.255.255.240","255.255.255.224","255.255.255.248","255.255.255.128"],"ans":0},{"id":152,"cat":"Module 4","q":"If a network device has a mask of /26, how many IP addresses are available for hosts on this network?","opts":["32","30","16","62","14","64"],"ans":3},{"id":153,"cat":"Module 4","q":"What does the IP address 172.17.4.250/24 represent?","opts":["Multicast address","Broadcast address","Network address","Host address"],"ans":3},{"id":154,"cat":"Module 4","q":"If a network device has a mask of /28, how many IP addresses are available for hosts on this network?","opts":["14","62","254","16","32","256"],"ans":0},{"id":155,"cat":"Module 4","q":"What is the purpose of the subnet mask in conjunction with an IP address?","opts":["To determine the subnet to which the host belongs","To identify whether the address is public or private","To mask the IP address to outsiders","To uniquely identify a host on a network"],"ans":0},{"id":156,"cat":"Module 4","q":"A network administrator is variably subnetting a network. The smallest subnet has a mask of 255.255.255.224. How many usable host addresses will this subnet provide?","opts":["62","30","2","6","14"],"ans":1},{"id":157,"cat":"Module 4","q":"What is the valid most compressed format possible of the IPv6 address 2001:0DB8:0000:AB00:0000:0000:1234?","opts":["2001:DB8:0:AB::1234","2001:DB8::AB00::1234","2001:DB8:0:AB:0:1234","2001:DB8:0:AB00::1234"],"ans":3},{"id":158,"cat":"Module 4","q":"What is the prefix associated with the IPv6 address 2001:DB8:D15:EA:CC44::1/64?","opts":["2001::/64","2001:DB8:D15:EA:CC44::/64","2001:DB8::/64","2001:DB8:D15:EA::/64"],"ans":3},{"id":159,"cat":"Module 4","q":"What type of address is automatically assigned to an interface when IPv6 is enabled on that interface?","opts":["Link-local","Unique local","Loopback","Global unicast"],"ans":0},{"id":160,"cat":"Module 4","q":"Which IPv6 network prefix is only intended for local links and can not be routed?","opts":["FC00::/7","2001::/3","FE80::/10","FF00::/12"],"ans":2},{"id":161,"cat":"Module 4","q":"What is the purpose of the command ping ::1?","opts":["It tests the internal configuration of an IPv6 host.","It tests the reachability of the default gateway for the network.","It tests the multicast connectivity to all hosts on the subnet.","It tests the broadcast capability of all hosts on the subnet."],"ans":0},{"id":162,"cat":"Module 4","q":"What is the interface ID of the IPv6 address 2001:DB8::1000:A9CD:47FF:FE57:FE94/64?","opts":["FE57:FE94","47FF:FE57:FE94","A9CD:47FF:FE57:FE94","FE94","1000:A9CD:47FF:FE57:FE94"],"ans":2},{"id":163,"cat":"Module 4","q":"What is the network address for the IPv6 address 2001:DB8:AA04:B5::1/64?","opts":["2001:DB8:AA04::/64","2001:DB8:AA04:B5::/64","2001:DB8::/64","2001::/64"],"ans":1},{"id":164,"cat":"Module 4","q":"Which address type is not supported in IPv6?","opts":["Unicast","Broadcast","Private","Multicast"],"ans":1},{"id":165,"cat":"Module 4","q":"What is indicated by a successful ping to the ::1 IPv6 address?","opts":["All hosts on the local link are available.","The host is cabled properly.","The default gateway address is correctly configured.","IP is properly installed on the host.","The link-local address is correctly configured."],"ans":3},{"id":166,"cat":"Module 4","q":"What is the most compressed representation of the IPv6 address 2001:0db8:0000:abcd:0000:0000:0001?","opts":["2001:db8::abcd:0:1","2001:0db8:0000:abcd::1","2001:db8:0:abcd::1","2001:0db8:abcd::1","2001:0db8:abcd::0001"],"ans":2},{"id":167,"cat":"Module 4","q":"What is the minimum configuration for a router interface that is enabled for IPv6?","opts":["To have a self-generated loopback address","To have a link-local IPv6 address","To have both a link-local and a global unicast IPv6 address","To have both an IPv4 and an IPv6 address"],"ans":1},{"id":168,"cat":"Module 4","q":"At a minimum, which address is required on IPv6-enabled interfaces?","opts":["Global unicast","Site local","Unique local","Link-local"],"ans":3},{"id":170,"cat":"Module 4","q":"Your organization is issued the IPv6 prefix of 2001:db8:130f::/48 by your service provider. With this prefix, how many bits are available for your organization to create /64 subnetworks if interface ID bits are not borrowed?","opts":["128","16","80","8"],"ans":1},{"id":171,"cat":"Module 4","q":"Which type of IPv6 address is not routable and used only for communication on a single subnet?","opts":["Unspecified address","Unique local address","Loopback address","Link-local address","Global unicast address"],"ans":3}];
+// Оставляем только вопросы с одним правильным ответом.
+QUESTIONS = QUESTIONS.filter(q => !Array.isArray(q.ans));
+const TOTAL_QUESTIONS = QUESTIONS.length;
+document.title = `NetAcad — Подготовка (${TOTAL_QUESTIONS} вопросов)`;
+document.querySelectorAll('option[value="all"]').forEach(o => o.textContent = `Все доступные (${TOTAL_QUESTIONS})`);
+const LETTERS=['A','B','C','D','E','F'];
+let mode='practice', deck=QUESTIONS.map(q=>q.id), idx=0, selected={}, examAnswers={}, examDeck=[], examIdx=0, stars=[], history={}, examMode=false, timer=null, seconds=0;
+const $=id=>document.getElementById(id), byId=id=>QUESTIONS.find(q=>q.id===id);
+const isMulti=q=>Array.isArray(q.ans);
+const correct=(q,a)=>isMulti(q)?Array.isArray(a)&&a.length===q.ans.length&&q.ans.every(x=>a.includes(x)):a===q.ans;
+function filtered(cat){return QUESTIONS.filter(q=>cat==='all'||q.cat===cat)}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateStats(){let done=Object.keys(history).length,ok=Object.values(history).filter(Boolean).length;$('stats').textContent=`${done}/${TOTAL_QUESTIONS} · ${done?Math.round(ok/done*100):0}%`}
+function showMode(m){mode=m;['practice','exam','browse'].forEach(x=>$(x).classList.toggle('hidden',x!==m));document.querySelectorAll('.mode-btn').forEach(x=>x.classList.toggle('active',x.dataset.mode===m));if(m==='practice')renderPractice();if(m==='browse')renderBrowse();if(m==='exam')renderExamSetup()}
+document.querySelectorAll('.mode-btn').forEach(x=>x.onclick=()=>showMode(x.dataset.mode));
+function currentDeck(){return deck}
+function renderPractice(){
+ let q=byId(deck[idx]);if(!q)return;
+ $('progress').style.width=((idx+1)/deck.length*100)+'%';$('counter').textContent=`${idx+1} / ${deck.length}`;
+ let a=selected[q.id],done=a!==undefined,ans=Array.isArray(q.ans)?q.ans:[q.ans],sel=Array.isArray(a)?a:[a];
+ $('card').innerHTML=`<div class="q-card"><div class="q-meta"><div class="badges"><span class="badge num">Вопрос ${idx+1} из ${deck.length}</span><span class="badge">NetAcad · ${q.cat.replace('Module','Модуль')}</span>${isMulti(q)?'<span class="badge applied">Выберите несколько</span>':''}</div><button id="star" class="star-btn ${stars.includes(q.id)?'starred':''}">${stars.includes(q.id)?'★':'☆'}</button></div><div class="q-text">${esc(q.q)}</div><div class="options-list">${q.opts.map((o,i)=>{let cls='opt-btn';if(done&&ans.includes(i))cls+=' correct';if(done&&sel.includes(i)&&!ans.includes(i))cls+=' wrong';if(!done&&sel.includes(i))cls+=' selected';return `<button class="${cls}" data-i="${i}" ${done?'disabled':''}><span class="opt-key">${LETTERS[i]}</span><span>${esc(o)}</span></button>`}).join('')}</div><div class="feedback ${done?(correct(q,a)?'ok':'err'):''}">${done?(correct(q,a)?'✓ Верно!':`✕ Неверно. Правильный ответ: ${ans.map(i=>LETTERS[i]+'. '+q.opts[i]).join('; ')}`):isMulti(q)?'Выберите все правильные варианты и нажмите «Проверить».':''}</div><div class="inline-nav"><button id="check" class="btn-primary" ${done?'disabled':''}>Проверить</button><div style="display:flex;gap:6px"><button id="retry" ${done?'':'disabled'}>↻</button><button id="back" ${idx===0?'disabled':''}>← Назад</button><button id="forward" class="btn-primary" ${idx===deck.length-1?'disabled':''}>Далее →</button></div></div></div>`;
+ $('star').onclick=()=>{stars=stars.includes(q.id)?stars.filter(x=>x!==q.id):[...stars,q.id];renderPractice()};
+ document.querySelectorAll('#card [data-i]').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(isMulti(q)){let v=Array.isArray(selected[q.id])?[...selected[q.id]]:[];selected[q.id]=v.includes(i)?v.filter(x=>x!==i):[...v,i]}else selected[q.id]=i;renderPractice()});
+ $('check').onclick=()=>{if(selected[q.id]===undefined||(Array.isArray(selected[q.id])&&!selected[q.id].length))return;history[q.id]=correct(q,selected[q.id]);updateStats();renderPractice()};
+ $('retry').onclick=()=>{delete selected[q.id];delete history[q.id];updateStats();renderPractice()};
+ $('back').onclick=()=>{idx=Math.max(0,idx-1);renderPractice()};$('forward').onclick=()=>{idx=Math.min(deck.length-1,idx+1);renderPractice()};
+ $('prev').disabled=idx===0;$('next').disabled=idx===deck.length-1;$('prev').onclick=$('back').onclick;$('next').onclick=$('forward').onclick;
+}
+$('module').onchange=()=>{deck=filtered($('module').value).map(q=>q.id);if($('shuffle').checked)deck=shuffle(deck);idx=0;selected={};renderPractice()};
+$('shuffle').onchange=()=>{deck=shuffle(filtered($('module').value).map(q=>q.id));idx=0;selected={};renderPractice()};
+function renderExamSetup(){$('setup').classList.remove('hidden');$('erun').classList.add('hidden');$('eres').classList.add('hidden')}
+function startExam(){examDeck=shuffle(filtered($('ecat').value)).slice(0,+$('ecount').value).map(q=>q.id);examAnswers={};examIdx=0;seconds=+$('etime').value*60;renderExam()}
+$('start').onclick=startExam;
+function renderExam(){
+ $('setup').classList.add('hidden');$('eres').classList.add('hidden');$('erun').classList.remove('hidden');let q=byId(examDeck[examIdx]);if(!q)return;
+ let a=examAnswers[q.id],sel=Array.isArray(a)?a:(a===undefined?[]:[a]);
+ $('erun').innerHTML=`<div class="q-card"><div class="q-meta"><span class="badge num">${examIdx+1}/${examDeck.length} · отвечено ${Object.keys(examAnswers).length}</span><span class="badge">NetAcad ${q.cat}</span></div><div class="q-text">${esc(q.q)}</div><div class="options-list">${q.opts.map((o,i)=>`<button class="opt-btn ${sel.includes(i)?'selected':''}" data-i="${i}"><span class="opt-key">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="inline-nav"><button id="eprev" ${examIdx===0?'disabled':''}>← Назад</button><button id="esubmit" class="btn-primary">${examIdx===examDeck.length-1?'Завершить':'Далее →'}</button></div></div>`;
+ document.querySelectorAll('#erun [data-i]').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(isMulti(q)){let v=Array.isArray(examAnswers[q.id])?[...examAnswers[q.id]]:[];examAnswers[q.id]=v.includes(i)?v.filter(x=>x!==i):[...v,i]}else examAnswers[q.id]=i;renderExam()});
+ $('eprev').onclick=()=>{examIdx--;renderExam()};$('esubmit').onclick=()=>{if(examIdx<examDeck.length-1){examIdx++;renderExam()}else finishExam()};
+ $('prev').disabled=examIdx===0;$('next').disabled=examIdx===examDeck.length-1;$('prev').onclick=$('eprev').onclick;$('next').onclick=()=>{if(examIdx<examDeck.length-1){examIdx++;renderExam()}};
+}
+function finishExam(){let n=0;examDeck.forEach(id=>{if(correct(byId(id),examAnswers[id]))n++});let pct=Math.round(n/examDeck.length*100);$('erun').classList.add('hidden');$('eres').classList.remove('hidden');$('progress').style.width='100%';$('eres').innerHTML=`<div class="panel" style="text-align:center"><div class="score-big">${pct}%</div><h2>${n} из ${examDeck.length} правильно</h2><p style="margin:12px">Результаты по вопросам:</p><button class="btn-primary" id="again">Новый экзамен</button></div>`;$('again').onclick=renderExamSetup}
+function renderBrowse(){let s=$('search').value.toLowerCase(),show=$('showans').checked;let arr=QUESTIONS.filter(q=>(q.q+' '+q.opts.join(' ')).toLowerCase().includes(s));$('list').innerHTML=arr.map(q=>`<div class="review-item"><div class="q-meta"><span class="badge num">#${q.id} · ${q.cat}</span><span class="badge">${isMulti(q)?'Несколько ответов':'Один ответ'}</span></div><div class="review-q">${esc(q.q)}</div>${q.opts.map((o,i)=>`<div class="review-opt ${show&&(Array.isArray(q.ans)?q.ans.includes(i):q.ans===i)?'ans-correct':''}">${LETTERS[i]}. ${esc(o)}${show&&(Array.isArray(q.ans)?q.ans.includes(i):q.ans===i)?' ✓':''}</div>`).join('')}</div>`).join('')}
+$('search').oninput=renderBrowse;$('showans').onchange=renderBrowse;
+$('theme').onclick=()=>{let dark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=dark?'':'dark';$('theme').textContent=dark?'🌙':'☀️'};
+$('prev').onclick=()=>{idx=Math.max(0,idx-1);renderPractice()};$('next').onclick=()=>{idx=Math.min(deck.length-1,idx+1);renderPractice()};
+renderPractice();updateStats();
+</script>
+</body></html>
